@@ -8,7 +8,7 @@
   {
    "check": "only the basket group moves, 1 dof",
    "ok": true,
-   "value": 4
+   "value": 2
   },
   {
    "check": "every printed body has a print face",
@@ -38,7 +38,7 @@
   {
    "check": "basket volume matches hand calc",
    "ok": true,
-   "value": 81858.6
+   "value": 82020.2
   },
   {
    "check": "tongues add / grooves remove the hand-calc volume",
@@ -48,7 +48,7 @@
   {
    "check": "corners = frame + finger pulls + rails + seams (within 0.1 %)",
    "ok": true,
-   "value": "449748 vs 449849 mm3"
+   "value": "455077 vs 455179 mm3"
   },
   {
    "check": "window is the ordered sheet",
@@ -56,14 +56,24 @@
    "value": ""
   },
   {
-   "check": "36 magnets, 10 x 2 x 2",
+   "check": "6 magnets, 19 x 7 x 1.5",
    "ok": true,
-   "value": 36
+   "value": 6
+  },
+  {
+   "check": "legs reach the table, spool centre at the measured height",
+   "ok": true,
+   "value": 27.0
+  },
+  {
+   "check": "legs have the rounded front edge (volume)",
+   "ok": true,
+   "value": 20741.6
   }
  ],
- "petg_g_model": 678.7,
+ "petg_g_model": 715.8,
  "group_mass_kg": {
-  "111": 0.863,
-  "113": 0.105
+  "93": 0.925,
+  "95": 0.104
  }
 }

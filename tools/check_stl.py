@@ -19,8 +19,8 @@ OVERHANG_DEG = 45.0
 TOL = 0.003   # cos tolerance: exactly 45 deg facets pass despite float rounding (about 45.2 deg)
 # Down-facing areas that are allowed, with the reason (mm^2 per file). Anything else fails.
 ALLOWED = {
-    "magnet_coupon.stl": (25.0, "top of the 5 mm pull hole: a short bridge"),
-    "basket.stl": (1330.0, "bridges: 2 slot ceilings 10.4 mm wide, 2 magnet-pocket roofs 10.2 mm wide"),
+    "magnet_coupon.stl": (50.0, "top of the 5 mm pull hole: a short bridge"),
+    "basket.stl": (1260.0, "bridges: 2 slot ceilings 10.4 mm wide"),
 }
 
 

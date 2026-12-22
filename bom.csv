@@ -1,7 +1,7 @@
 item,part,spec,qty,unit,source_1,source_2,notes
 1,Cast acrylic window,"3 mm clear cast PMMA, 260 x 300 mm",1,pc,https://cutmy.co.uk/plastic/acrylic-perspex-sheets/clear,https://tapplastics.com/acrylic_sheets_cast_clear,"edge hidden in groove; ±1 mm cut tolerance covered"
-2,Neodymium block magnet,"10 x 2 x 2 mm N52, magnetised through 2 mm, Ni-Cu-Ni",100,pc,"search: 10x2x2mm N52 block magnet",https://www.supermagnete.de/eng/block-magnets-neodymium/block-magnet-10mm-4mm-2mm_Q-10-04-02-N,"40 used (32 walls + 2 stops + 2 basket + 4 coupons); 100-pack covers the split-tkl keyboard (6) and breakage; no verified supplier yet; 2nd link is a size reference only"
+2,Flat magnets,"19 x 7 x 1.5 mm, magnetised through the 1.5 mm side",6,pc,,,"on hand; stop the cover tipping, legs carry the weight"
 3,Clear two-part epoxy,"Loctite EA E-30CL or equivalent clear structural epoxy",30,ml,https://www.mcmaster.com/loctite-e-30cl,,"24 h cure at 22 °C"
 4,Silica gel packs,"10 g orange-indicating rechargeable",10,pc,https://www.walmart.com/ip/10-Gram-50-Packs-Dry-Dry-Food-Safe-Orange-Indicating-Orange-to-Dark-Green-Mixed-Silica-Gel-Packets-FDA-Compliant/119952149,https://www.walmart.com/ip/wisedry-20-Gram-12-Packs-Rechargeable-Silica-Gel-Packets-Microwave-Fast-Reactivate-2MINS-Moisture-Absorber-Desiccant-Packs-Orange-Indicating-Beads-Fo/2092689921,"basket inside ~177 x 57 x 26 mm"
-5,PETG filament,"1.75 mm",1,kg,https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/,,"CAD parts ~680 g solid incl. 2 coupons"
+5,PETG filament,"1.75 mm",1,kg,https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/,,"CAD parts ~745 g solid incl. 2 legs and 1 coupon"
 6,Foam or felt tape (optional),"closed-cell, 4-5 mm wide, <=1 mm thick",1.2,m,,,"reduces magnet pull; test first"

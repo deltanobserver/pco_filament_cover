@@ -1,9 +1,9 @@
 [
  {
   "file": "basket.stl",
-  "facets": 2624,
-  "volume_mm3": 81858.6,
-  "petg_g": 104.0,
+  "facets": 2068,
+  "volume_mm3": 82020.2,
+  "petg_g": 104.2,
   "size_mm": [
    180.0,
    60.0,
@@ -12,16 +12,16 @@
   "z_min": 0.0,
   "watertight": true,
   "fits_bed": true,
-  "overhang_mm2": 1321.44,
-  "overhang_allowed_mm2": 1330.0,
-  "overhang_note": "bridges: 2 slot ceilings 10.4 mm wide, 2 magnet-pocket roofs 10.2 mm wide",
+  "overhang_mm2": 1248.0,
+  "overhang_allowed_mm2": 1260.0,
+  "overhang_note": "bridges: 2 slot ceilings 10.4 mm wide",
   "ok": true
  },
  {
   "file": "corner_BL_rail_grooves.stl",
-  "facets": 11200,
-  "volume_mm3": 103729.7,
-  "petg_g": 131.7,
+  "facets": 10610,
+  "volume_mm3": 104775.0,
+  "petg_g": 133.1,
   "size_mm": [
    133.0,
    153.0,
@@ -37,9 +37,9 @@
  },
  {
   "file": "corner_BR_rail_tongues.stl",
-  "facets": 11458,
-  "volume_mm3": 105830.6,
-  "petg_g": 134.4,
+  "facets": 10782,
+  "volume_mm3": 106875.9,
+  "petg_g": 135.7,
   "size_mm": [
    137.0,
    157.0,
@@ -55,9 +55,9 @@
  },
  {
   "file": "corner_TL_grip_tongues.stl",
-  "facets": 11028,
-  "volume_mm3": 121144.3,
-  "petg_g": 153.9,
+  "facets": 10780,
+  "volume_mm3": 122763.7,
+  "petg_g": 155.9,
   "size_mm": [
    137.0,
    157.0,
@@ -73,9 +73,9 @@
  },
  {
   "file": "corner_TR_grip_grooves.stl",
-  "facets": 10488,
-  "volume_mm3": 119043.4,
-  "petg_g": 151.2,
+  "facets": 10420,
+  "volume_mm3": 120662.8,
+  "petg_g": 153.2,
   "size_mm": [
    133.0,
    153.0,
@@ -90,20 +90,38 @@
   "ok": true
  },
  {
+  "file": "leg.stl",
+  "facets": 3036,
+  "volume_mm3": 20738.3,
+  "petg_g": 26.3,
+  "size_mm": [
+   20.0,
+   27.0,
+   40.0
+  ],
+  "z_min": 0.0,
+  "watertight": true,
+  "fits_bed": true,
+  "overhang_mm2": 0.0,
+  "overhang_allowed_mm2": 0.0,
+  "overhang_note": "",
+  "ok": true
+ },
+ {
   "file": "magnet_coupon.stl",
-  "facets": 1634,
-  "volume_mm3": 2796.7,
-  "petg_g": 3.6,
+  "facets": 2490,
+  "volume_mm3": 5812.0,
+  "petg_g": 7.4,
   "size_mm": [
    36.0,
-   4.6,
+   9.6,
    18.0
   ],
   "z_min": 0.0,
   "watertight": true,
   "fits_bed": true,
-  "overhang_mm2": 18.33,
-  "overhang_allowed_mm2": 25.0,
+  "overhang_mm2": 37.27,
+  "overhang_allowed_mm2": 50.0,
   "overhang_note": "top of the 5 mm pull hole: a short bridge",
   "ok": true
  }

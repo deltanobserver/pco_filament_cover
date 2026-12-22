@@ -24,7 +24,7 @@ def chk(name, ok, value=""):
 jl, pf, inter, _, out_meas, _, meas, _, motion, mass, bom = res
 chk("joints: no conflicts, nothing floating", not jl["conflicts"] and not jl["floating"])
 moving = [d for d in jl["dof"] if d["dof"]]
-chk("only the basket group moves, 1 dof", all(d["dof"] == 1 for d in moving) and len(moving) == 4, len(moving))
+chk("only the basket group moves, 1 dof", all(d["dof"] == 1 for d in moving) and len(moving) == 2, len(moving))
 chk("every printed body has a print face", all(b["status"] == "set" for b in pf["bodies"]))
 chk("no interference at home", inter["count"] == 0 and not inter["unchecked"], inter["count"])
 bb = out_meas["bodies"][0]["bbox"]
@@ -40,12 +40,11 @@ gd = g.TD + 0.3
 groove = (gd * (g.TZ_END + 0.3 - gd) + gd ** 2 / 2) * (g.TG + 0.2)
 exp_basket = (g.BL * g.BH * g.BD - (g.BL - 2 * g.BW) * (g.BH - g.BB) * (g.BD - 2 * g.BW)
               - 2 * ((g.RW1 - 2 * (g.RW1 - g.RW0) / 2 / g.RAIL_H * g.SD + 2 * g.RC) / 2
-                     + (g.RW1 + 2 * g.RC) / 2) * g.SD * g.BD
-              - 2 * g.PL * g.PW * (g.BMG + g.MH + g.MC))
+                     + (g.RW1 + 2 * g.RC) / 2) * g.SD * g.BD)
 chk("basket volume matches hand calc", abs(bodies["Basket"]["volume_mm3"] - exp_basket) < 1, round(exp_basket, 1))
 corners = sum(bodies[f"Corner {k}"]["volume_mm3"] for k in ("TL", "TR", "BL", "BR"))
 seams = 4 * tongue - 4 * groove
-frame = meta["expected"]["frame_shell_mm3"] - meta["expected"]["magnet_pockets_mm3"]
+frame = meta["expected"]["frame_shell_mm3"] + meta["expected"]["magnet_bosses_mm3"] - meta["expected"]["magnet_pockets_mm3"]
 chk("tongues add / grooves remove the hand-calc volume",
     abs((bodies["Corner TL"]["volume_mm3"] - bodies["Corner TR"]["volume_mm3"]) - (2 * tongue + 2 * groove)) < 0.5)
 
@@ -63,7 +62,7 @@ def rail_volume(step=0.05):
             v += w * step * step if g._inside((n, z), sec) else 0.0
             z += step
         n += step
-    return v - g.PL * g.PW * g.PD
+    return v
 
 
 grips = 2 * (g.poly_area(g.grip_bump()) * (g.GL + 4) - g.GH * g.GD * g.GL)
@@ -72,7 +71,15 @@ chk("corners = frame + finger pulls + rails + seams (within 0.1 %)",
     abs(corners - exp_corners) / exp_corners < 0.001, f"{corners:.0f} vs {exp_corners:.0f} mm3")
 chk("window is the ordered sheet", abs(bodies["Window"]["volume_mm3"] - g.WIN_W * g.WIN_H * g.WT) < 1)
 mags = [b for n, b in bodies.items() if n.startswith("Magnet")]
-chk("36 magnets, 10 x 2 x 2", len(mags) == 36 and all(abs(b["volume_mm3"] - 40) < 0.01 for b in mags), len(mags))
+chk("6 magnets, 19 x 7 x 1.5", len(mags) == 6 and all(abs(b["volume_mm3"] - g.ML * g.MW * g.MH) < 0.01 for b in mags), len(mags))
+
+legs = [bodies[f"Leg {k}"] for k in "LR"]
+chk("legs reach the table, spool centre at the measured height",
+    all(abs(g.SPY - b["bbox"]["min"][1] - g.HUB_H) < 1e-6 and abs(b["bbox"]["max"][1] + g.yo) < 1e-6 for b in legs), g.LEG_H)
+
+import math  # noqa: E402
+exp_leg = g.LEG_L * (g.LEG_D * g.LEG_H - g.LEG_R ** 2 * (1 - math.pi / 4))
+chk("legs have the rounded front edge (volume)", all(abs(b["volume_mm3"] - exp_leg) < 1 for b in legs), round(exp_leg, 1))
 
 kg = {gr["frame_occurrence"]: gr["mass"]["mass_kg"] for gr in mass["groups"] if gr.get("mass")}
 petg = sum(r["mass_g"] for r in bom["rows"] if r["material"] == "PETG")

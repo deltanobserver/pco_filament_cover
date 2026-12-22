@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the v2 cover as a SolidCraft command script from design/parameters.json.
+"""Build the v3 cover as a SolidCraft command script from design/parameters.json.
 
 The geometry constants come from gen_concepts.py (which reads parameters.json), so the
 drawings, the dimension checks and the CAD all follow the same numbers. Change a value in
@@ -128,7 +128,7 @@ def rail_xy(xc):
             (xc - sw, y(h_top)), (xc - w1, y(h_top)), (xc - w0, y(T))]
 
 
-STOP_W = round(g.PL + 2 * 1.9, 4)   # stop block width: magnet pocket plus 1.9 mm skin each side
+STOP_W = P["rail_stop_width"]
 
 
 def rail_nz():
@@ -179,7 +179,17 @@ def build():
     c("solid.extrude", distance=r(g.CB_D), operation="cut", targets=["Frame"], name="Capillary break")
 
     STAGES["frame"] = len(cmds)
-    # 2. magnet pockets in the contact face (z = 0), 32 of them, one sketch
+    # 2. local magnet bosses on the wall end, then the pockets in the contact face (z = 0)
+    B, L = g.BST, g.BSL
+    boss = [(T - 1, 0), (B, 0), (B, g.MBH), (T - 1, g.BST_Z + 1)]
+    for i, (cx, cy, al) in enumerate(MAG_POCKETS, 1):
+        nm = f"Magnet boss {i}"
+        if al == "x":
+            poly("YZ", cx - L / 2, [(yo - n, z) for n, z in boss], nm + " sketch")
+        else:
+            sx = 1 if cx > 0 else -1
+            poly("XZ", cy - L / 2, [xz(sx * (xo - n), z) for n, z in boss], nm + " sketch")
+        c("solid.extrude", distance=r(L), operation="join", targets=["Frame"], name=nm)
     c("sketch.create", plane="XY", offset=-1, name="Magnet pockets sketch")
     for cx, cy, al in MAG_POCKETS:
         c("sketch.line", points=[[r(u), r(v)] for u, v in pocket_rect(cx, cy, al, g.PL, g.PW)], closed=True)
@@ -205,9 +215,6 @@ def build():
           name=f"Rail {side} plan")
         poly("YZ", xc - 10, rail_nz(), f"Rail {side} section sketch")
         c("solid.extrude", distance=20, operation="intersect", targets=[rb], name=f"Rail {side} section")
-        nc = T + g.BMH
-        box(f"Stop magnet pocket {side}", (xc - g.PL / 2, -yo + nc - g.PW / 2, g.RAIL_Z1 - 1),
-            (xc + g.PL / 2, -yo + nc + g.PW / 2, g.RAIL_Z1 + g.PD), operation="cut", targets=[rb])
         c("solid.combine", target="Frame", tools=[rb], operation="join", name=f"Rail {side} join")
 
     STAGES["rails"] = len(cmds)
@@ -283,29 +290,26 @@ def build():
         poly("XY", g.BZ0 - 1, [(xc - hw_low, BY0 - 1), (xc + hw_low, BY0 - 1), (xc + hw_ceil, yc), (xc - hw_ceil, yc)],
              f"Basket slot {side} sketch")
         c("solid.extrude", distance=r(g.BD + 2), operation="cut", targets=["Basket"], name=f"Basket slot {side}")
-        nc = T + g.BMH
-        zf = g.BZ0 + g.BD
-        depth = g.BMG + g.MH + g.MC
-        box(f"Basket magnet pocket {side}", (xc - g.PL / 2, -yo + nc - g.PW / 2, zf - depth),
-            (xc + g.PL / 2, -yo + nc + g.PW / 2, zf + 1), operation="cut", targets=["Basket"])
-        box(f"Magnet basket {side}", (xc - g.ML / 2, -yo + nc - g.MW / 2, zf - g.BMG - g.MH),
-            (xc + g.ML / 2, -yo + nc + g.MW / 2, zf - g.BMG), body_name=f"Magnet basket {side}", operation="new")
-        box(f"Magnet stop {side}", (xc - g.ML / 2, -yo + nc - g.MW / 2, g.RAIL_Z1),
-            (xc + g.ML / 2, -yo + nc + g.MW / 2, g.RAIL_Z1 + g.MH), body_name=f"Magnet stop {side}", operation="new")
-        mags += [f"Magnet basket {side}", f"Magnet stop {side}"]
+
+    # 8b. legs, separate parts glued under the bottom wall
+    for side, xc in (("L", -g.LEG_X), ("R", g.LEG_X)):
+        box(f"Leg {side}", (xc - g.LEG_L / 2, -yo - g.LEG_H, g.LEG_Z0), (xc + g.LEG_L / 2, -yo, g.LEG_Z0 + g.LEG_D),
+            body_name=f"Leg {side}", operation="new")
+        c("solid.fillet", edges=[[r(xc), r(-yo - g.LEG_H), r(g.LEG_Z0 + g.LEG_D)]], radius=r(g.LEG_R),
+          name=f"Leg {side} rolling edge")
 
     STAGES["basket"] = len(cmds)
-    # 9. magnet test coupon (print 2-4): a wall stub with 2 pockets, pull hole through the wall
+    # 9. magnet test coupon: a wall stub with 1 pocket, pull hole through the wall
     cx0, cy0 = COUPON_AT
     L, H = COUPON_L, COUPON_H
-    box("Coupon block", (cx0 - L / 2, cy0, 0), (cx0 + L / 2, cy0 + g.MBT, H), body_name="Coupon", operation="new")
+    box("Coupon block", (cx0 - L / 2, cy0, 0), (cx0 + L / 2, cy0 + g.BST, H), body_name="Coupon", operation="new")
     c("sketch.create", plane="XY", offset=-1, name="Coupon pockets sketch")
-    for dx in (-COUPON_PITCH / 2, COUPON_PITCH / 2):
+    for dx in (0.0,):
         c("sketch.line", points=[[r(u), r(v)] for u, v in pocket_rect(cx0 + dx, cy0 + g.N_MAG, "x", g.PL, g.PW)],
           closed=True)
     c("sketch.finish")
     c("solid.extrude", distance=r(g.PD + 1), operation="cut", targets=["Coupon"], name="Coupon pockets")
-    c("solid.cylinder", diameter=COUPON_HOLE, height=r(g.MBT + 2), base=[r(cx0), r(cy0 - 1), r(H - 6)],
+    c("solid.cylinder", diameter=COUPON_HOLE, height=r(g.BST + 2), base=[r(cx0), r(cy0 - 1), r(H - 6)],
       axis=[0, 1, 0], operation="cut", targets=["Coupon"], name="Coupon pull hole")
     STAGES["coupon"] = len(cmds)
     return mags
@@ -315,7 +319,7 @@ SEAM_CLEAR_W = 0.2   # groove wider than the tongue (total, across the wall)
 SEAM_CLEAR_D = 0.3   # groove deeper and longer than the tongue
 STAGES = {}
 COUPON_AT = (220.0, -150.0)
-COUPON_L, COUPON_H, COUPON_PITCH, COUPON_HOLE = 36.0, 18.0, 18.0, 5.0
+COUPON_L, COUPON_H, COUPON_HOLE = 36.0, 18.0, 5.0
 
 PRINTED = {
     # body: (stl name, point on its print face)
@@ -324,7 +328,8 @@ PRINTED = {
     "Corner BL": ("corner_BL_rail_grooves", (-xo + 4.5, -100.0, ZT)),
     "Corner BR": ("corner_BR_rail_tongues", (xo - 4.5, -100.0, ZT)),
     "Basket": ("basket", (0.0, g.BY0, g.BZ0 + g.BD / 2)),
-    "Coupon": ("magnet_coupon", (COUPON_AT[0] + COUPON_L / 2 - 2, COUPON_AT[1] + g.MBT / 2, COUPON_H)),
+    "Coupon": ("magnet_coupon", (COUPON_AT[0] + COUPON_L / 2 - 2, COUPON_AT[1] + g.BST / 2, COUPON_H)),
+    "Leg L": ("leg", (-g.LEG_X - g.LEG_L / 2, -yo - g.LEG_H / 2, g.LEG_Z0 + g.LEG_D / 2)),   # print 2; Leg R is identical
 }
 
 
@@ -336,7 +341,7 @@ PETG_C, ACRYL_C, MAG_C = "#f26a21", "#9fd3ea", "#8c939b"
 def structure(mags):
     c("material.create", name="PETG", density_g_cm3=P["petg_density"])
     c("material.create", name="Cast acrylic (PMMA)", density_g_cm3=P["acrylic_density"])
-    c("material.create", name="NdFeB N52", density_g_cm3=P["magnet_density"])
+    c("material.create", name="NdFeB", density_g_cm3=P["magnet_density"])
 
     c("component.create", name="Cover", parent="root", activate=False)            # first: grounded
     c("component.create", name="Basket assembly", parent="root", activate=False)
@@ -358,24 +363,24 @@ def structure(mags):
         part_number="PCO-FC-WIN", bom_type="purchased", material="cast acrylic",
         description=f"Cast acrylic sheet {g.WIN_W:g} x {g.WIN_H:g} x {g.WT:g} mm, clear, cut to size",
         properties={"source": "any plastics cutter (cut-to-size)", "tolerance": "+/-1 mm cut, 2.7-3.3 thick OK"})))
-    mag_meta = dict(part_number="10x2x2 N52 block", bom_type="purchased", material="NdFeB N52, Ni-Cu-Ni",
-                    description="Block magnet 10 x 2 x 2 mm N52, magnetised through a 2 mm side",
-                    properties={"model": "modelled from datasheet dimensions", "same as": "split-tkl keyboard"})
+    mag_meta = dict(part_number="19x7x1.5 block", bom_type="purchased", material="NdFeB",
+                    description="Block magnet 19 x 7 x 1.5 mm, magnetised through the 1.5 mm side (on hand)",
+                    properties={"model": "modelled from the owner's dimensions"})
     for m in mags:
-        if m.startswith("Magnet wall"):
-            parts.append((m.replace("Magnet wall", "Wall magnet"), "Cover", [m], mag_meta))
-        elif m.startswith("Magnet stop"):
-            parts.append((m.replace("Magnet stop", "Stop magnet"), "Cover", [m], mag_meta))
-        else:
-            parts.append((m.replace("Magnet basket", "Basket magnet"), "Basket assembly", [m], mag_meta))
+        parts.append((m.replace("Magnet wall", "Wall magnet"), "Cover", [m], mag_meta))
+    for side, word in (("L", "left"), ("R", "right")):
+        parts.append((f"Leg {word}", "Cover", [f"Leg {side}"], dict(
+            part_number="PCO-FC-LEG", bom_type="normal", material="PETG",
+            description=f"Leg {g.LEG_L:g} x {g.LEG_D:g} x {g.LEG_H:g} mm, front edge R{g.LEG_R:g}, glued under the bottom wall",
+            properties={"process": "FDM, on its end, print 2, no supports", "stl": "cad/stl/leg.stl"})))
     parts.append(("Basket", "Basket assembly", ["Basket"], dict(
         part_number="PCO-FC-BSK", bom_type="normal", material="PETG",
-        description=f"Desiccant basket {g.BL:g} x {g.BD:g} x {g.BH:g} mm, dovetail slots, 2 magnet pockets",
+        description=f"Desiccant basket {g.BL:g} x {g.BD:g} x {g.BH:g} mm, dovetail slots",
         properties={"process": "FDM, underside down, no supports", "stl": "cad/stl/basket.stl"})))
     parts.append(("Magnet test coupon", "Test pieces", ["Coupon"], dict(
         part_number="PCO-FC-CPN", bom_type="normal", material="PETG",
-        description="Wall stub with 2 magnet pockets: test pull-off and sliding on the printer first",
-        properties={"process": "FDM, print 2 (4 magnets)", "stl": "cad/stl/magnet_coupon.stl"})))
+        description="Wall stub with 1 magnet pocket: check the magnet fits flush, before the big parts",
+        properties={"process": "FDM, print 1", "stl": "cad/stl/magnet_coupon.stl"})))
 
     for comp, parent, bodies, meta in parts:
         c("component.create", name=comp, parent=parent, activate=False)
@@ -383,21 +388,21 @@ def structure(mags):
         c("component.metadata.set", component=comp, **meta)
 
     c("component.metadata.set", component="Cover", part_number="PCO-FC-100", bom_type="normal",
-      description="Magnetic side cover: 4 glued PETG corners, acrylic window, 32 wall magnets, 2 stop magnets")
+      description="Magnetic side cover: 4 glued PETG corners, acrylic window, 6 magnets, 2 glued-on legs")
     c("component.metadata.set", component="Basket assembly", part_number="PCO-FC-200", bom_type="normal",
-      description="Desiccant basket with 2 magnets; slides on the floor rails to the stops")
+      description="Desiccant basket; slides on the floor rails to the stops")
     c("component.metadata.set", component="Test pieces", part_number="PCO-FC-900", bom_type="normal",
       description="Print-first test pieces (not part of the cover)")
     c("document.metadata.set", values={
-        "project": "Prusa CORE One magnetic filament side cover", "part_number": "PCO-FC", "revision": "v2",
+        "project": "Prusa CORE One magnetic filament side cover", "part_number": "PCO-FC", "revision": "v3",
         "description": f"Generated by tools/build_cad.py from design/parameters.json ({REPO}). "
                        "Edits made in the app are lost on the next rebuild: change parameters.json instead.",
         "license": "see LICENSE"})
 
-    printed = [b for b in PRINTED]
+    printed = [b for b in PRINTED] + ["Leg R"]
     c("material.assign", bodies=printed, material="PETG")
     c("material.assign", bodies=["Window"], material="Cast acrylic (PMMA)")
-    c("material.assign", bodies=mags, material="NdFeB N52")
+    c("material.assign", bodies=mags, material="NdFeB")
     c("appearance.assign", bodies=[b for b in printed if b != "Basket"], color=PETG_C)
     c("appearance.assign", bodies=["Basket"], color="#c4500f")
     c("appearance.assign", bodies=["Window"], color=ACRYL_C, opacity=0.3)
@@ -445,6 +450,8 @@ CHECKS = [   # run on the saved design by tools/make_cad.sh; tools/check_model.p
 def expected():
     return {
         "frame_shell_mm3": r(frame_volume()),
+        "magnet_bosses_mm3": r(len(MAG_POCKETS) * g.BSL * (g.poly_area(g.magnet_boss()) - g.poly_area(
+            [(T, 0), (g.MBT, 0), (g.MBT, g.MBH), (T, g.MBT_Z)]))),
         "magnet_pockets_mm3": r(len(MAG_POCKETS) * g.PL * g.PW * g.PD),
         "grip_bump_area_mm2": r(g.poly_area(g.grip_bump())),
         "rail_section_area_mm2": r(g.poly_area(g.rail_section())),
