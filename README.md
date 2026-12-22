@@ -68,7 +68,8 @@ All PETG, no supports. Each STL is already laid on its print face.
 - **Plates:** two corners fit on the 250 × 220 bed if you turn one 180° so the L shapes nest. Pair TL with BR and TR with BL. Print the basket, legs and coupon together.
 - **Settings:**
   - 0.4 mm nozzle, 0.2 mm layers, and a smooth PEI sheet for a clean visible rim.
-  - 3 perimeters and 30 % gyroid infill (the 3 mm walls come out almost solid).
+  - 3 perimeters (4 on the legs) and 15 % gyroid infill. The 3 mm walls come out almost solid either way.
+  - At least 5 top and bottom layers, for solid magnet pocket floors and flat wall ends.
   - Keep elephant-foot compensation on, since the visible edge is the first layer.
   - No brim unless a corner lifts, because a brim leaves a trim mark on the rim.
 - **Seams:** TL and BR have tongues on both ends, and TR and BL have grooves. Each corner fits only its neighbours.
