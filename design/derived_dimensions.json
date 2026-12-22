@@ -1,641 +1,197 @@
 {
-  "outside_mm": [
-    266.0,
-    306.0,
-    106.6
-  ],
-  "interior_mm": [
-    260,
-    300,
-    100
-  ],
-  "aperture_mm": [
-    248.0,
-    288.0
-  ],
-  "window_mm": [
-    260.0,
-    300.0,
-    3.0
-  ],
-  "window_order_note": "cast acrylic, \u00b11 mm cut tolerance is covered",
-  "rim_width_mm": 9.0,
-  "groove": {
-    "width": 3.6,
-    "bottom_from_outside": 2.0,
-    "z": [
-      100,
-      103.6
-    ],
-    "roof_meets_band_z": 95.0,
-    "capillary_break_n": [
-      5.7,
-      6.3
-    ],
-    "window_edge_n_worst": 5.0
+ "overall": [
+  330.0,
+  324.0,
+  40
+ ],
+ "aperture": [
+  282.0,
+  276.0
+ ],
+ "spool_centre_xy": [
+  2.0,
+  -28.09
+ ],
+ "checks": [
+  {
+   "check": "frame edge to nearest border screw head",
+   "value": 1.28,
+   "min": 1,
+   "ok": true
   },
-  "sightline": {
-    "30deg": {
-      "back_face_n": 7.93,
-      "roof_n": 5.54
-    },
-    "45deg": {
-      "back_face_n": 7.38,
-      "roof_n": 4.39
-    },
-    "60deg": {
-      "back_face_n": 6.86,
-      "roof_n": 3.4
-    }
+  {
+   "check": "frame edge to corner-slot screw head, anywhere in the slot",
+   "value": 2.25,
+   "min": 1,
+   "ok": true
   },
-  "front_band": {
-    "thickness": 7.0,
-    "z": [
-      93.6,
-      106.6
-    ]
+  {
+   "check": "hand holds inside the panel edge",
+   "value": 8.0,
+   "min": 0,
+   "ok": true
   },
-  "rear_band": {
-    "thickness": 4.6,
-    "height": 3.7,
-    "step_top_z": 5.3
+  {
+   "check": "hand holds clear of the side joints",
+   "value": 4.8,
+   "min": 2,
+   "ok": true
   },
-  "magnet": {
-    "size": [
-      19.0,
-      7.0,
-      1.5
-    ],
-    "pocket": [
-      19.2,
-      7.2,
-      1.6
-    ],
-    "count": 6,
-    "x_positions_top": [
-      -100,
-      100
-    ],
-    "y_positions_sides": [
-      -110,
-      110
-    ],
-    "centre_from_outside": 4.8
+  {
+   "check": "hand holds clear of the rounded corners",
+   "value": 35.0,
+   "min": 5,
+   "ok": true
   },
-  "grip": {
-    "length": 90,
-    "mouth": 24,
-    "depth": 14,
-    "z_mouth": [
-      38.0,
-      62.0
-    ],
-    "y": [
-      15.0,
-      105.0
-    ]
+  {
+   "check": "finger gap behind the hand holds",
+   "value": 16,
+   "min": 15,
+   "ok": true
   },
-  "basket": {
-    "size": [
-      180,
-      60,
-      32
-    ],
-    "underside_y": -147.8,
-    "z": [
-      20,
-      80
-    ]
+  {
+   "check": "walls land on steel: sides",
+   "value": 3.38,
+   "min": 1,
+   "ok": true
   },
-  "rails": {
-    "x": [
-      -60,
-      60
-    ],
-    "z": [
-      6.0,
-      80
-    ],
-    "height": 4.4,
-    "stop": {
-      "z": [
-        80,
-        83.0
-      ],
-      "height": 7.8,
-      "chamfer_to_z": 90.8
-    }
+  {
+   "check": "walls land on steel: top and bottom",
+   "value": 1.13,
+   "min": 1,
+   "ok": true
   },
-  "legs": {
-    "count": 2,
-    "size": [
-      40,
-      20,
-      27.0
-    ],
-    "x": [
-      -90,
-      90
-    ],
-    "z": [
-      6,
-      26
-    ],
-    "front_radius": 10
+  {
+   "check": "20 discs",
+   "value": 20,
+   "min": 20,
+   "ok": true
   },
-  "tilt_off": {
-    "steel": 0.0,
-    "lip": 3.0,
-    "spool_top": 39.312,
-    "spool_bottom": 20.8,
-    "spool_front": 22.6,
-    "clear_deg": 13.75,
-    "stop_deg": 16.75
+  {
+   "check": "plastic each side of a disc",
+   "value": 1.15,
+   "min": 1.1,
+   "ok": true
   },
-  "magnet_boss": {
-    "thickness": 9.6,
-    "length": 21.6,
-    "slope_top_z": 10.3
+  {
+   "check": "discs land fully on steel",
+   "value": 2.28,
+   "min": 1.5,
+   "ok": true
   },
-  "tipping_force_at_top_kgf": 0.169,
-  "seam_tongue": {
-    "size": [
-      1.2,
-      4
-    ],
-    "z": [
-      0,
-      99.0
-    ]
+  {
+   "check": "discs clear of the glued joints",
+   "value": 15.7,
+   "min": 2,
+   "ok": true
   },
-  "layer_scan": {
-    "plain wall": {
-      "islands": 0,
-      "overhang_beyond_45deg_mm": 0.0
-    },
-    "finger-pull section": {
-      "islands": 0,
-      "overhang_beyond_45deg_mm": 0.0
-    },
-    "floor at rail": {
-      "islands": 0,
-      "overhang_beyond_45deg_mm": 0.0
-    },
-    "magnet boss": {
-      "islands": 0,
-      "overhang_beyond_45deg_mm": 0.0
-    }
+  {
+   "check": "rim overlaps the window",
+   "value": 10.5,
+   "min": 5,
+   "ok": true
   },
-  "corner_part_mm": [
-    137.0,
-    157.0,
-    106.6
-  ],
-  "petg_g_est": 737,
-  "acrylic_g_est": 278,
-  "pull_off_kgf_est": 3.4,
-  "cover_mass_kg_est": 1.13,
-  "checks": [
-    {
-      "check": "window +1 mm still fits between groove bottoms (total gap)",
-      "value": 1.0,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "window -1 mm, shifted to one side: far edge inside the band (retained)",
-      "value": 2.0,
-      "rule": ">= 2.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "window -1 mm, shifted: far edge still behind the lip",
-      "value": 4.0,
-      "rule": ">= 3.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "window fits lip-to-roof at the groove-bottom corner (nominal)",
-      "value": 0.6,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "thick window (+tol) fits lip-to-roof at the groove-bottom corner",
-      "value": 0.3,
-      "rule": ">= 0.2",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "smallest window can't fall inward past the band (overlap per side)",
-      "value": 3.5,
-      "rule": ">= 2.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "front band continues below groove roof",
-      "value": 1.4,
-      "rule": ">= 1.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "glue on window back face hidden at 45\u00b0 (worst edge)",
-      "value": 1.22,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "dab squeeze-out on the roof corner hidden at 45\u00b0",
-      "value": 1.32,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "seam tongue stops short of the groove skin",
-      "value": 1.0,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "capillary break beyond worst-case window edge",
-      "value": 0.7,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "capillary break hidden behind the rim",
-      "value": 2.7,
-      "rule": ">= 1.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "magnet boss clear of seam tongue/groove",
-      "value": 84.9,
-      "rule": ">= 3.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "top boss clear of side bosses/band",
-      "value": 12.6,
-      "rule": ">= 3.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "side boss clear of top boss/band",
-      "value": 22.6,
-      "rule": ">= 3.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "pocket wall each side",
-      "value": 1.2,
-      "rule": ">= 1.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "pocket floor",
-      "value": 2.1,
-      "rule": ">= 1.2",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "magnet boss below the finger-pull bump",
-      "value": 27.87,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "side boss to basket",
-      "value": 33.4,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "spool to magnet bosses (side)",
-      "value": 23.4,
-      "rule": ">= 10.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "leg height",
-      "value": 27.0,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "cover bottom edge above the steel lip",
-      "value": 3.0,
-      "rule": ">= 2.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "legs set back past the steel lip",
-      "value": 4,
-      "rule": ">= 2.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "flat left under each leg",
-      "value": 10,
-      "rule": ">= 8.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "tilt off: cover stays clear of the steel",
-      "value": 0.0,
-      "rule": ">= 0.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "tilt off: clear of the steel lip",
-      "value": 3.0,
-      "rule": ">= 2.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "tilt off: top wall over the spool",
-      "value": 39.31,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "tilt off: basket under the spool",
-      "value": 20.8,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "tilt off: window in front of the spool",
-      "value": 22.6,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "tilt off: spare angle after the top clears the spool, before the front edge meets the table",
-      "value": 3.0,
-      "rule": ">= 1.0",
-      "unit": "deg",
-      "ok": true
-    },
-    {
-      "check": "leg clear of the seam",
-      "value": 70.0,
-      "rule": ">= 10.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "leg inside the cover's outline",
-      "value": 23.0,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "optional PTFE notch site clear of magnets",
-      "value": 20.4,
-      "rule": ">= 3.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "grip pocket above rear band",
-      "value": 32.7,
-      "rule": ">= 5.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "spool to finger-pull bump",
-      "value": 17.43,
-      "rule": ">= 10.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "spool to side walls",
-      "value": 30.0,
-      "rule": ">= 15.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "spool to ceiling",
-      "value": 45.0,
-      "rule": ">= 15.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "spool to basket top",
-      "value": 20.8,
-      "rule": ">= 10.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "spool front to window back",
-      "value": 22.6,
-      "rule": ">= 10.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "basket slides over rear band step",
-      "value": 0.6,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "slot flank clearance (input)",
-      "value": 0.2,
-      "rule": ">= 0.15",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "dovetail undercut retains the basket (per side)",
-      "value": 0.8,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "rail engagement in basket base",
-      "value": 2.2,
-      "rule": ">= 1.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "rail top below basket floor",
-      "value": 3.8,
-      "rule": ">= 1.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "end stop engages basket front wall",
-      "value": 5.6,
-      "rule": ">= 3.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "rails start past rear band",
-      "value": 0.7,
-      "rule": ">= 0.5",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "no islands printing face-down: plain wall",
-      "value": 0,
-      "rule": ">= 0",
-      "unit": "count",
-      "ok": true
-    },
-    {
-      "check": "no overhang beyond 45\u00b0: plain wall",
-      "value": 0.0,
-      "rule": "<= 0.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "no islands printing face-down: finger-pull section",
-      "value": 0,
-      "rule": ">= 0",
-      "unit": "count",
-      "ok": true
-    },
-    {
-      "check": "no overhang beyond 45\u00b0: finger-pull section",
-      "value": 0.0,
-      "rule": "<= 0.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "no islands printing face-down: floor at rail",
-      "value": 0,
-      "rule": ">= 0",
-      "unit": "count",
-      "ok": true
-    },
-    {
-      "check": "no overhang beyond 45\u00b0: floor at rail",
-      "value": 0.0,
-      "rule": "<= 0.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "no islands printing face-down: magnet boss",
-      "value": 0,
-      "rule": ">= 0",
-      "unit": "count",
-      "ok": true
-    },
-    {
-      "check": "no overhang beyond 45\u00b0: magnet boss",
-      "value": 0.0,
-      "rule": "<= 0.0",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "corner length + bump on bed X",
-      "value": 165.0,
-      "rule": "<= 250",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "corner height + bump on bed Y",
-      "value": 185.0,
-      "rule": "<= 220",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "print height",
-      "value": 106.6,
-      "rule": "<= 270",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "basket on bed",
-      "value": 200,
-      "rule": "<= 250",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "cover width vs printer depth margin",
-      "value": 178.0,
-      "rule": ">= 40",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "cover height vs printer height margin",
-      "value": 249.0,
-      "rule": ">= 40",
-      "unit": "mm",
-      "ok": true
-    },
-    {
-      "check": "estimated pull-off, all magnets",
-      "value": 3.39,
-      "rule": ">= 2.0",
-      "unit": "kgf",
-      "ok": true
-    },
-    {
-      "check": "pull-off still easy by hand",
-      "value": 3.39,
-      "rule": "<= 9.0",
-      "unit": "kgf",
-      "ok": true
-    },
-    {
-      "check": "top magnets alone vs tipping force at the top edge",
-      "value": 6.69,
-      "rule": ">= 4.0",
-      "unit": "\u00d7",
-      "ok": true
-    }
-  ]
+  {
+   "check": "largest sheet still drops between the walls (total gap)",
+   "value": 1.0,
+   "min": 0.5,
+   "ok": true
+  },
+  {
+   "check": "smallest sheet, pushed to one side, still covered by the rim",
+   "value": 2.5,
+   "min": 2,
+   "ok": true
+  },
+  {
+   "check": "glue stop sits beyond the smallest sheet's edge",
+   "value": 0.5,
+   "min": 0.3,
+   "ok": true
+  },
+  {
+   "check": "window fits an A3 sheet (long, short side spare)",
+   "value": 0,
+   "min": 0,
+   "ok": true
+  },
+  {
+   "check": "rim reaches past the steel opening's edge line",
+   "value": 13.5,
+   "min": 5,
+   "ok": true
+  },
+  {
+   "check": "basket to window",
+   "value": 3,
+   "min": 2,
+   "ok": true
+  },
+  {
+   "check": "basket clear of the steel",
+   "value": 1,
+   "min": 0.5,
+   "ok": true
+  },
+  {
+   "check": "baskets to a 200 mm spool",
+   "value": 10.06,
+   "min": 10,
+   "ok": true
+  },
+  {
+   "check": "basket to the side wall",
+   "value": 1.5,
+   "min": 1,
+   "ok": true
+  },
+  {
+   "check": "baskets clear of the rounded inside corners",
+   "value": 0.0,
+   "min": 0,
+   "ok": true
+  },
+  {
+   "check": "lap wall left on the receiving side",
+   "value": 5.2,
+   "min": 1.5,
+   "ok": true
+  },
+  {
+   "check": "wall outside the window's square corner",
+   "value": 9.88,
+   "min": 3,
+   "ok": true
+  },
+  {
+   "check": "rounded opening still overlaps the window corner",
+   "value": 14.85,
+   "min": 5,
+   "ok": true
+  },
+  {
+   "check": "gap under the cover to the table",
+   "value": 51.09,
+   "min": 10,
+   "ok": true
+  },
+  {
+   "check": "bed: largest corner (long side)",
+   "value": 66.0,
+   "min": 5,
+   "ok": true
+  },
+  {
+   "check": "bed: largest corner (short side)",
+   "value": 48.0,
+   "min": 5,
+   "ok": true
+  },
+  {
+   "check": "bed: basket",
+   "value": 181,
+   "min": 5,
+   "ok": true
+  }
+ ]
 }

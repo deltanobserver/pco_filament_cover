@@ -18,10 +18,7 @@ BED = (P["bed_x"], P["bed_y"], P["bed_z"])
 OVERHANG_DEG = 45.0
 TOL = 0.003   # cos tolerance: exactly 45 deg facets pass despite float rounding (about 45.2 deg)
 # Down-facing areas that are allowed, with the reason (mm^2 per file). Anything else fails.
-ALLOWED = {
-    "magnet_coupon.stl": (50.0, "top of the 5 mm pull hole: a short bridge"),
-    "basket.stl": (1260.0, "bridges: 2 slot ceilings 10.4 mm wide"),
-}
+ALLOWED = {}
 
 
 def read_stl(path):
@@ -95,7 +92,7 @@ def main():
               f"bed={r['fits_bed']}, overhang>45deg={r['overhang_mm2']} mm2"
               + (f" (allowed {r['overhang_allowed_mm2']}: {r['overhang_note']})" if r["overhang_allowed_mm2"] else ""))
         total += r["petg_g"]
-    print(f"PETG in the parts (one coupon): {total:.0f} g")
+    print(f"PETG in the parts: {total:.0f} g")
     (ROOT / "cad" / "stl_checks.json").write_text(json.dumps(results, indent=1) + "\n")
     if not all(r["ok"] for r in results) or not results:
         sys.exit(1)

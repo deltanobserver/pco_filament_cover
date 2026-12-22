@@ -1,49 +1,13 @@
 [
  {
   "file": "basket.stl",
-  "facets": 2068,
-  "volume_mm3": 82020.2,
-  "petg_g": 104.2,
+  "facets": 766,
+  "volume_mm3": 18854.9,
+  "petg_g": 23.9,
   "size_mm": [
-   180.0,
-   60.0,
-   32.0
-  ],
-  "z_min": 0.0,
-  "watertight": true,
-  "fits_bed": true,
-  "overhang_mm2": 1248.0,
-  "overhang_allowed_mm2": 1260.0,
-  "overhang_note": "bridges: 2 slot ceilings 10.4 mm wide",
-  "ok": true
- },
- {
-  "file": "corner_BL_rail_grooves.stl",
-  "facets": 10610,
-  "volume_mm3": 104775.0,
-  "petg_g": 133.1,
-  "size_mm": [
-   133.0,
-   153.0,
-   106.6
-  ],
-  "z_min": -0.0,
-  "watertight": true,
-  "fits_bed": true,
-  "overhang_mm2": 0.0,
-  "overhang_allowed_mm2": 0.0,
-  "overhang_note": "",
-  "ok": true
- },
- {
-  "file": "corner_BR_rail_tongues.stl",
-  "facets": 10782,
-  "volume_mm3": 106875.9,
-  "petg_g": 135.7,
-  "size_mm": [
-   137.0,
-   157.0,
-   106.6
+   69.0,
+   30.0,
+   50.0
   ],
   "z_min": 0.0,
   "watertight": true,
@@ -54,49 +18,13 @@
   "ok": true
  },
  {
-  "file": "corner_TL_grip_tongues.stl",
-  "facets": 10780,
-  "volume_mm3": 122763.7,
-  "petg_g": 155.9,
+  "file": "corner_BL.stl",
+  "facets": 16466,
+  "volume_mm3": 138346.1,
+  "petg_g": 175.7,
   "size_mm": [
-   137.0,
-   157.0,
-   106.6
-  ],
-  "z_min": 0.0,
-  "watertight": true,
-  "fits_bed": true,
-  "overhang_mm2": 0.0,
-  "overhang_allowed_mm2": 0.0,
-  "overhang_note": "",
-  "ok": true
- },
- {
-  "file": "corner_TR_grip_grooves.stl",
-  "facets": 10420,
-  "volume_mm3": 120662.8,
-  "petg_g": 153.2,
-  "size_mm": [
-   133.0,
-   153.0,
-   106.6
-  ],
-  "z_min": 0.0,
-  "watertight": true,
-  "fits_bed": true,
-  "overhang_mm2": 0.0,
-  "overhang_allowed_mm2": 0.0,
-  "overhang_note": "",
-  "ok": true
- },
- {
-  "file": "leg.stl",
-  "facets": 3036,
-  "volume_mm3": 20738.3,
-  "petg_g": 26.3,
-  "size_mm": [
-   20.0,
-   27.0,
+   165.0,
+   162.0,
    40.0
   ],
   "z_min": 0.0,
@@ -108,21 +36,75 @@
   "ok": true
  },
  {
-  "file": "magnet_coupon.stl",
-  "facets": 2490,
-  "volume_mm3": 5812.0,
-  "petg_g": 7.4,
+  "file": "corner_BR.stl",
+  "facets": 15930,
+  "volume_mm3": 146830.9,
+  "petg_g": 186.5,
   "size_mm": [
-   36.0,
-   9.6,
+   175.0,
+   172.0,
+   40.0
+  ],
+  "z_min": 0.0,
+  "watertight": true,
+  "fits_bed": true,
+  "overhang_mm2": 0.0,
+  "overhang_allowed_mm2": 0.0,
+  "overhang_note": "",
+  "ok": true
+ },
+ {
+  "file": "corner_TL.stl",
+  "facets": 16674,
+  "volume_mm3": 154120.9,
+  "petg_g": 195.7,
+  "size_mm": [
+   184.0,
+   172.0,
+   40.0
+  ],
+  "z_min": 0.0,
+  "watertight": true,
+  "fits_bed": true,
+  "overhang_mm2": 0.0,
+  "overhang_allowed_mm2": 0.0,
+  "overhang_note": "",
+  "ok": true
+ },
+ {
+  "file": "corner_TR.stl",
+  "facets": 16410,
+  "volume_mm3": 145635.9,
+  "petg_g": 185.0,
+  "size_mm": [
+   174.0,
+   162.0,
+   40.0
+  ],
+  "z_min": 0.0,
+  "watertight": true,
+  "fits_bed": true,
+  "overhang_mm2": 0.0,
+  "overhang_allowed_mm2": 0.0,
+  "overhang_note": "",
+  "ok": true
+ },
+ {
+  "file": "disc_test_bar.stl",
+  "facets": 4640,
+  "volume_mm3": 11185.9,
+  "petg_g": 14.2,
+  "size_mm": [
+   64.0,
+   10.5,
    18.0
   ],
   "z_min": 0.0,
   "watertight": true,
   "fits_bed": true,
-  "overhang_mm2": 37.27,
-  "overhang_allowed_mm2": 50.0,
-  "overhang_note": "top of the 5 mm pull hole: a short bridge",
+  "overhang_mm2": 0.0,
+  "overhang_allowed_mm2": 0.0,
+  "overhang_note": "",
   "ok": true
  }
 ]

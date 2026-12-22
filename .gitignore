@@ -8,3 +8,8 @@ renders/
 cad/build/
 *.sc.bak
 !cad/renders/
+cad/reference/*.step
+cad/local/
+cad/.~*.lock
+/side-panels-assembly.step
+/spool-cover-fo-prusa-core-one-model_files.zip

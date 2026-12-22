@@ -6,74 +6,57 @@
    "value": ""
   },
   {
-   "check": "only the basket group moves, 1 dof",
-   "ok": true,
-   "value": 2
-  },
-  {
    "check": "every printed body has a print face",
    "ok": true,
    "value": ""
   },
   {
-   "check": "no interference at home",
+   "check": "nothing overlaps, printer panel included",
    "ok": true,
    "value": 0
   },
   {
-   "check": "basket slides fully out (front at z = 0)",
-   "ok": true,
-   "value": 0.0
-  },
-  {
-   "check": "basket slide clear over the whole travel",
-   "ok": true,
-   "value": 0
-  },
-  {
-   "check": "no body left on Default material",
-   "ok": true,
-   "value": []
-  },
-  {
-   "check": "basket volume matches hand calc",
-   "ok": true,
-   "value": 82020.2
-  },
-  {
-   "check": "tongues add / grooves remove the hand-calc volume",
+   "check": "no body on the Default material",
    "ok": true,
    "value": ""
   },
   {
-   "check": "corners = frame + finger pulls + rails + seams (within 0.1 %)",
-   "ok": true,
-   "value": "455077 vs 455179 mm3"
-  },
-  {
-   "check": "window is the ordered sheet",
+   "check": "panel face on z = 0, recess 80 + 1 mm behind",
    "ok": true,
    "value": ""
   },
   {
-   "check": "6 magnets, 19 x 7 x 1.5",
+   "check": "panel x/y where parameters.json puts it",
    "ok": true,
-   "value": 6
+   "value": ""
   },
   {
-   "check": "legs reach the table, spool centre at the measured height",
+   "check": "four corners match the hand-calculated volume (0.1 %)",
    "ok": true,
-   "value": 27.0
+   "value": "584939 vs 584939"
   },
   {
-   "check": "legs have the rounded front edge (volume)",
+   "check": "20 discs, 8 x 3 mm",
    "ok": true,
-   "value": 20741.6
+   "value": 20
+  },
+  {
+   "check": "baskets match the hand-calculated volume",
+   "ok": true,
+   "value": 18855
   }
  ],
- "petg_g_model": 715.8,
- "group_mass_kg": {
-  "93": 0.925,
-  "95": 0.104
- }
+ "petg_g": {
+  "Corner TL": 196,
+  "Corner TR": 185,
+  "Corner BL": 176,
+  "Corner BR": 186,
+  "Basket L": 24,
+  "Basket R": 24,
+  "Disc test bar": 14
+ },
+ "petg_total_g": 805,
+ "window_g": 321,
+ "cover_mass_g": 1112,
+ "basket_capacity_cm3": 169
 }

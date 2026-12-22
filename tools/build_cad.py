@@ -1,482 +1,153 @@
 #!/usr/bin/env python3
-"""Build the v3 cover as a SolidCraft command script from design/parameters.json.
-
-The geometry constants come from gen_concepts.py (which reads parameters.json), so the
-drawings, the dimension checks and the CAD all follow the same numbers. Change a value in
-parameters.json, then run:
-
-    python3 tools/build_cad.py            # writes cad/build/cover.json and expected.json
-    tools/make_cad.sh                     # runs SolidCraft headless: .sc, STEP, STLs
-
-Frame: x across the printer depth, y up, z out from the steel (z = 0 is the contact face).
-n = distance inward from a wall's outer face.
-"""
-import json
-import math
-import sys
+"""Write the SolidCraft build script (cad/build/cover.json) for the v4 cover. Run tools/make_cad.sh."""
+import json, sys
 from pathlib import Path
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import gen_concepts as g  # noqa: E402
-
-ROOT = g.ROOT
-OUT = ROOT / "cad" / "build"
-P = g.P
-
-xo, yo, T, ZT = g.xo, g.yo, g.T, g.ZT
+import geometry as g
+P, XO, YO, T, ZT = g.P, g.XO, g.YO, g.T, g.ZT
+OUT = g.ROOT / "cad" / "build"
 cmds = []
-
-
-def c(command, **params):
-    cmds.append({"command": command, "params": params})
-
-
-def r(v):
-    return round(v, 4)
-
-
-def poly(plane, offset, pts, name):
-    """Sketch one closed polyline on a plane. pts are sketch (u, v) coordinates."""
+def c(command, **params): cmds.append({"command": command, "params": params})
+def r(v): return round(v, 4)
+def poly(plane, offset, loops, name):
     c("sketch.create", plane=plane, offset=r(offset), name=name)
-    c("sketch.line", points=[[r(u), r(v)] for u, v in pts], closed=True)
+    for pts in loops: c("sketch.line", points=[[r(u), r(v)] for u, v in pts], closed=True)
     c("sketch.finish")
-
-
-def rect_pts(hx, hy, cx=0.0, cy=0.0):
-    return [(cx - hx, cy - hy), (cx + hx, cy - hy), (cx + hx, cy + hy), (cx - hx, cy + hy)]
-
-
+def rect(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 def box(name, lo, hi, **kw):
-    c("solid.box", length=r(hi[0] - lo[0]), width=r(hi[1] - lo[1]), height=r(hi[2] - lo[2]),
-      center=[r((a + b) / 2) for a, b in zip(lo, hi)], name=name, **kw)
+    c("solid.box", length=r(hi[0]-lo[0]), width=r(hi[1]-lo[1]), height=r(hi[2]-lo[2]),
+      center=[r((a+b)/2) for a, b in zip(lo, hi)], name=name, **kw)
+def cut(name, lo, hi, body): box(name, lo, hi, operation="cut", targets=[body])
+# Sketch planes: XY (x, y) +z; XZ (x, -z) +y; YZ (y, z) +x.
+PANEL, CORNERS = "Prusa right side panel", ["Corner TL", "Corner TR", "Corner BL", "Corner BR"]
 
-
-# Sketch planes. XY: (u, v) = (x, y), normal +z. XZ: (u, v) = (x, -z), normal +y.
-# YZ: (u, v) = (y, z), normal +x.
-def xz(x, z):
-    return (x, -z)
-
-
-# ------------------------------------------------------------------ cavity: n(z) stack
-# The wall's inner face is a single-valued n(z), so the cavity is a stack of rectangles,
-# straight or tapered at 45 deg. Each step: (name, z0, height, n at z0, taper deg).
-tb = g.FBT - T
-CAVITY = [
-    ("Cavity rear band", -1.0, 51.0, g.MBT, 0),                  # small rect, runs up inside the plain cavity
-    ("Cavity rear taper", g.MBH, g.MBT_Z - g.MBH, g.MBT, 45),     # 45 deg step out to the plain wall
-    ("Cavity plain", g.MBT_Z, g.ZFB - tb - g.MBT_Z, T, 0),
-    ("Cavity band taper", g.ZFB - tb, tb, T, -45),               # 45 deg step in to the front band
-    ("Cavity front band", 60.0, g.ROOF_LOW - 60.0, g.FBT, 0),
-    ("Cavity groove roof", g.ROOF_LOW, g.ZG0 - g.ROOF_LOW, g.FBT, 45),
-    ("Cavity groove", g.ZG0, g.ZL0 - g.ZG0, g.GBS, 0),
-    ("Cavity aperture", 60.0, ZT + 1 - 60.0, g.N_LIP, 0),
-]
-
-
-def n_inner(z):
-    """Inner-face n at height z (matches wall_profile)."""
-    if z < g.MBH:
-        return g.MBT
-    if z < g.MBT_Z:
-        return g.MBT - (z - g.MBH)
-    if z < g.ZFB - tb:
-        return T
-    if z < g.ZFB:
-        return T + (z - (g.ZFB - tb))
-    if z < g.ROOF_LOW:
-        return g.FBT
-    if z < g.ZG0:
-        return g.FBT - (z - g.ROOF_LOW)
-    if z < g.ZL0:
-        return g.GBS
-    return g.N_LIP
-
-
-def frame_volume():
-    """Frame volume before magnets etc: outer box minus the cavity stack, minus the capillary ring."""
-    breaks = sorted({0, g.MBH, g.MBT_Z, g.ZFB - tb, g.ZFB, g.ROOF_LOW, g.ZG0, g.ZL0, ZT})
-    v = 0.0
-    for a, b in zip(breaks, breaks[1:]):
-        def area(z):
-            n = n_inner(z)
-            return 4 * xo * yo - 4 * (xo - n) * (yo - n)
-        e = 1e-9
-        v += (b - a) / 6 * (area(a + e) + 4 * area((a + b) / 2) + area(b - e))  # Simpson: exact for quadratics
-    ring = 4 * ((xo - g.CB0) * (yo - g.CB0) - (xo - g.CB1) * (yo - g.CB1))
-    return v - ring * g.CB_D
-
-
-# ------------------------------------------------------------------ magnets
-MAG_POCKETS = []   # (cx, cy, along) along = 'x' or 'y'
-for (mx, my, o) in g.MAGNETS:
-    MAG_POCKETS.append((mx, my, "x" if o == "h" else "y"))
-
-
-def pocket_rect(cx, cy, along, L, W):
-    return rect_pts(L / 2, W / 2, cx, cy) if along == "x" else rect_pts(W / 2, L / 2, cx, cy)
-
-
-# ------------------------------------------------------------------ rails
-def rail_xy(xc):
-    """Dovetail rail plus stop wings, (x, y) section; embedded 1 mm in the floor."""
-    y = lambda n: -yo + n
-    h_top = T + g.RAIL_H
-    w0, w1 = g.RW0 / 2, g.RW1 / 2
-    sw = STOP_W / 2
-    return [(xc - w0, y(T - 1)), (xc + w0, y(T - 1)), (xc + w0, y(T)), (xc + w1, y(h_top)),
-            (xc + sw, y(h_top)), (xc + sw, y(h_top + g.RS_H)), (xc - sw, y(h_top + g.RS_H)),
-            (xc - sw, y(h_top)), (xc - w1, y(h_top)), (xc - w0, y(T))]
-
-
-STOP_W = P["rail_stop_width"]
-
-
-def rail_nz():
-    """(y, z) section in the YZ plane: rail_section() with both floor ends sunk 1 mm into the wall
-    (the stop chamfer continued at 45 deg)."""
-    sec = g.rail_section()
-    zl = sec[-1][1]
-    pts = [(T - 1, sec[0][1])] + sec[1:-1] + [(T - 1, zl + 1)]
-    return [(-yo + n, z) for n, z in pts]
-
-
-# ------------------------------------------------------------------ grip
-def grip_bump_nz():
-    b = g.grip_bump()   # (T, a), (GB, b), (GB, tip), (T, c): extend the 45 deg flanks 1 mm into the wall
-    (n0, z0), p1, p2, (n3, z3) = b
-    return [(n0 - 1, z0 - 1), p1, p2, (n3 - 1, z3 + 1)]
-
-
-def grip_pocket_nz():
-    return g.grip_pocket()
-
-
-GRIP_Y0 = g.GY - g.GL / 2
-GRIP_Y1 = g.GY + g.GL / 2
-BUMP_END = 2.0   # bump closes the pocket ends with 2 mm
-
-
-# ------------------------------------------------------------------ build
 def build():
-    # parameters, for reference in the app (the script is the parametric source)
-    for k in ("interior_width", "interior_height", "interior_depth", "wall"):
-        c("parameters.add", name=k, expression=f"{P[k]} mm")
-
-    # 1. frame block and cavity
-    box("Frame block", (-xo, -yo, 0), (xo, yo, ZT), body_name="Frame")
-    for name, z0, h, n, taper in CAVITY:
-        poly("XY", z0, rect_pts(xo - n, yo - n), name + " sketch")
-        kw = dict(distance=r(h), operation="cut", targets=["Frame"], name=name)
-        if taper:
-            kw["taper"] = taper
-        c("solid.extrude", **kw)
-
-    # capillary break: ring in the lip back face
-    c("sketch.create", plane="XY", offset=r(g.ZL0), name="Capillary break sketch")
-    c("sketch.line", points=[[r(u), r(v)] for u, v in rect_pts(xo - g.CB0, yo - g.CB0)], closed=True)
-    c("sketch.line", points=[[r(u), r(v)] for u, v in rect_pts(xo - g.CB1, yo - g.CB1)], closed=True)
-    c("sketch.finish")
-    c("solid.extrude", distance=r(g.CB_D), operation="cut", targets=["Frame"], name="Capillary break")
-
-    STAGES["frame"] = len(cmds)
-    # 2. local magnet bosses on the wall end, then the pockets in the contact face (z = 0)
-    B, L = g.BST, g.BSL
-    boss = [(T - 1, 0), (B, 0), (B, g.MBH), (T - 1, g.BST_Z + 1)]
-    for i, (cx, cy, al) in enumerate(MAG_POCKETS, 1):
-        nm = f"Magnet boss {i}"
-        if al == "x":
-            poly("YZ", cx - L / 2, [(yo - n, z) for n, z in boss], nm + " sketch")
-        else:
-            sx = 1 if cx > 0 else -1
-            poly("XZ", cy - L / 2, [xz(sx * (xo - n), z) for n, z in boss], nm + " sketch")
-        c("solid.extrude", distance=r(L), operation="join", targets=["Frame"], name=nm)
-    c("sketch.create", plane="XY", offset=-1, name="Magnet pockets sketch")
-    for cx, cy, al in MAG_POCKETS:
-        c("sketch.line", points=[[r(u), r(v)] for u, v in pocket_rect(cx, cy, al, g.PL, g.PW)], closed=True)
-    c("sketch.finish")
-    c("solid.extrude", distance=r(g.PD + 1), operation="cut", targets=["Frame"], name="Magnet pockets")
-
-    STAGES["magnets"] = len(cmds)
-    # 3. finger pulls on both side walls, top half (bump joined, then the 45 deg pocket cut)
-    for side, sx in (("left", -1), ("right", 1)):
-        X = lambda n: sx * (xo - n)
-        poly("XZ", GRIP_Y0 - BUMP_END, [xz(X(n), z) for n, z in grip_bump_nz()], f"Grip bump {side} sketch")
-        c("solid.extrude", distance=r(g.GL + 2 * BUMP_END), operation="join", targets=["Frame"],
-          name=f"Grip bump {side}")
-        poly("XZ", GRIP_Y0, [xz(X(n), z) for n, z in grip_pocket_nz()], f"Grip pocket {side} sketch")
-        c("solid.extrude", distance=r(g.GL), operation="cut", targets=["Frame"], name=f"Grip pocket {side}")
-
-    STAGES["grips"] = len(cmds)
-    # 4. basket rails with end stops on the floor (x = -RX, +RX)
-    for side, xc in (("L", -g.RX), ("R", g.RX)):
-        rb = f"Rail {side}"
-        poly("XY", g.RAIL_Z0, rail_xy(xc), f"Rail {side} plan sketch")
-        c("solid.extrude", distance=r(g.RAIL_END + 1 - g.RAIL_Z0), operation="new", body_name=rb,
-          name=f"Rail {side} plan")
-        poly("YZ", xc - 10, rail_nz(), f"Rail {side} section sketch")
-        c("solid.extrude", distance=20, operation="intersect", targets=[rb], name=f"Rail {side} section")
-        c("solid.combine", target="Frame", tools=[rb], operation="join", name=f"Rail {side} join")
-
-    STAGES["rails"] = len(cmds)
-    # 5. split into four corners: Frame keeps +x / +y each time
-    c("solid.split_body", body="Frame", plane="YZ", body_name="Left half", name="Split at x=0")
-    c("solid.split_body", body="Frame", plane="XZ", body_name="Corner BR", name="Split right at y=0")
+    F = "Frame"
+    # frame: block, cavity, window ridge, aperture, capillary ring
+    box("Frame block", (-XO, -YO, 0), (XO, YO, ZT), body_name=F)
+    cut("Cavity", (-XO+T, -YO+T, -1), (XO-T, YO-T, g.ZW1), F)
+    ax, ay = XO-P["rim"], YO-P["rim"]
+    cut("Aperture", (-ax, -ay, g.ZW1-1), (ax, ay, ZT+1), F)
+    n0, n1 = P["capillary_n"], P["capillary_n"]+P["capillary_w"]
+    poly("XY", g.ZW1, [rect(-XO+n0, -YO+n0, XO-n0, YO-n0), rect(-XO+n1, -YO+n1, XO-n1, YO-n1)], "Capillary break sketch")
+    c("solid.extrude", distance=P["capillary_d"], operation="cut", targets=[F], name="Capillary break")
+    # rounded corners: outside, inside (concentric, so the wall keeps its thickness) and window opening
+    four = lambda x, y, z: [[r(i*x), r(j*y), r(z)] for i in (-1, 1) for j in (-1, 1)]
+    c("solid.fillet", edges=four(XO, YO, ZT/2), radius=P["corner_r"], name="Outside corners")
+    c("solid.fillet", edges=four(XO-T, YO-T, g.ZW1/2), radius=P["corner_r"]-T, name="Inside corners")
+    c("solid.fillet", edges=four(ax, ay, (g.ZW1+ZT)/2), radius=P["aperture_r"], name="Opening corners")
+    # disc pockets, open to the steel
+    for i, (dx, dy) in enumerate(g.DISCS, 1):
+        c("solid.cylinder", diameter=r(2*g.DR), height=r(g.DD+1), base=[r(dx), r(dy), -1], axis=[0, 0, 1], operation="cut", targets=[F], name=f"Disc pocket {i}")
+    # hand-hold nubs: flat hook face toward the printer, 45 deg face toward the front, sloped ends
+    o, z0, tip, ch, L = P["nub_out"], P["nub_z0"], P["nub_tip"], P["nub_chamfer"], P["nub_len"]
+    for s, w in ((-1, "left"), (1, "right")):
+        nb = f"Nub {w}"
+        sec = [(1, z0), (-o+ch, z0), (-o, z0+ch), (-o, z0+tip), (1, z0+tip+o+1)]
+        poly("XZ", P["nub_y"]-L/2, [[(s*(XO-n), -z) for n, z in sec]], nb+" section")
+        c("solid.extrude", distance=L, operation="new", body_name=nb, name=nb)
+        y0, y1, e = P["nub_y"]-L/2, P["nub_y"]+L/2, P["nub_end_slope"]
+        poly("XY", 0, [[(s*(XO-1), y0), (s*XO, y0), (s*(XO+o), y0+e), (s*(XO+o), y1-e), (s*XO, y1), (s*(XO-1), y1)]], nb+" plan")
+        c("solid.extrude", distance=ZT, operation="intersect", targets=[nb], name=nb+" ends")
+        c("solid.combine", target=F, tools=[nb], operation="join", name=nb+" join")
+    # four corners
+    c("solid.split_body", body=F, plane="YZ", body_name="Left half", name="Split at x=0")
+    c("solid.split_body", body=F, plane="XZ", body_name="Corner BR", name="Split right at y=0")
     c("solid.split_body", body="Left half", plane="XZ", body_name="Corner BL", name="Split left at y=0")
-    c("body.rename", body="Frame", name="Corner TR")
-    c("body.rename", body="Left half", name="Corner TL")
-
-    STAGES["split"] = len(cmds)
-    # 6. seam tongue and groove. TL and BR carry tongues on both seams, TR and BL grooves.
-    tg, td, tz = g.TG, g.TD, g.TZ_END
-    gw, gd = SEAM_CLEAR_W, SEAM_CLEAR_D
-    nt0, nt1 = T / 2 - tg / 2, T / 2 + tg / 2                 # tongue across the wall (n)
-    ng0, ng1 = nt0 - gw / 2, nt1 + gw / 2                      # groove: width clearance split each side
-
-    def seam_pts(s, depth, z_end):
-        """(across, z) outline. across runs from the seam face (0) into the mating part (s = +1/-1);
-        the outline starts 1 mm back inside the carrier. The far end is chamfered 45 deg so the
-        tongue prints face-down without an overhang."""
-        return [(-s * 1.0, -1.0), (s * depth, -1.0), (s * depth, z_end - depth), (0.0, z_end), (-s * 1.0, z_end)]
-
-    seams = [
-        # (wall, carrier, receiver, s): s = direction from the carrier into the receiver
-        ("top", "Corner TL", "Corner TR", +1),
-        ("bottom", "Corner BR", "Corner BL", -1),
-        ("left", "Corner TL", "Corner BL", -1),
-        ("right", "Corner BR", "Corner TR", +1),
-    ]
-    for wall, carrier, receiver, s in seams:
-        for kind, body, depth, z_end, n0, n1, op in (
-                ("tongue", carrier, td, tz, nt0, nt1, "join"),
-                ("groove", receiver, td + gd, tz + gd, ng0, ng1, "cut")):
-            pts = seam_pts(s, depth, z_end)
-            if kind == "tongue":
-                pts = [(a, max(z, 0.0)) for a, z in pts]      # the tongue starts at the contact face
-            nm = f"Seam {kind} {wall}"
-            if wall in ("top", "bottom"):
-                sy = 1 if wall == "top" else -1
-                y_lo = min(sy * (yo - n1), sy * (yo - n0))
-                poly("XZ", y_lo, [xz(a, z) for a, z in pts], nm + " sketch")
-            else:
-                sx = 1 if wall == "right" else -1
-                x_lo = min(sx * (xo - n1), sx * (xo - n0))
-                poly("YZ", x_lo, pts, nm + " sketch")
-            c("solid.extrude", distance=r(n1 - n0), operation=op, targets=[body], name=nm)
-        STAGES[f"seam {wall}"] = len(cmds)
-
-    # 7. bought and reference parts placed in the assembly
-    box("Window", (-g.WIN_W / 2, -g.WIN_H / 2, g.ZW0), (g.WIN_W / 2, g.WIN_H / 2, g.ZW1), body_name="Window")
+    c("body.rename", body=F, name="Corner TR"); c("body.rename", body="Left half", name="Corner TL")
+    # glued half laps, full depth: TL and BR carry the outer tabs, TR and BL are relieved
+    l, t, gp, ge = P["lap_len"], P["lap_t"], P["lap_gap"], P["lap_end_gap"]
+    for w, car, rec in (("top", "Corner TL", "Corner TR"), ("bottom", "Corner BR", "Corner BL"),
+                        ("left", "Corner TL", "Corner BL"), ("right", "Corner BR", "Corner TR")):
+        def ext(u0, u1, n0, n1, za, zb):
+            d = {"top": 1, "bottom": -1, "left": -1, "right": 1}[w]
+            u = sorted((d*u0, d*u1))
+            if w in ("top", "bottom"):
+                v = sorted((k*(YO-n) for n in (n0, n1) for k in [1 if w == "top" else -1])); return (u[0], v[0], za), (u[1], v[1], zb)
+            v = sorted((k*(XO-n) for n in (n0, n1) for k in [1 if w == "right" else -1])); return (v[0], u[0], za), (v[1], u[1], zb)
+        cut(f"Lap relief {w}", *ext(-1, l+ge, -1, t+gp, -1, ZT+1), rec)
+        box(f"Lap tab {w}", *ext(-1, l, 0, t, 0, ZT), operation="join", targets=[car])
+    # window, magnets
+    box("Window", (-g.WX, -g.WY, g.ZW0), (g.WX, g.WY, g.ZW1), body_name="Window", operation="new")
     mags = []
-    for i, (cx, cy, al) in enumerate(MAG_POCKETS, 1):
-        lo = (cx - g.ML / 2, cy - g.MW / 2) if al == "x" else (cx - g.MW / 2, cy - g.ML / 2)
-        hi = (cx + g.ML / 2, cy + g.MW / 2) if al == "x" else (cx + g.MW / 2, cy + g.ML / 2)
-        nm = f"Magnet wall {i:02d}"
-        box(nm, (lo[0], lo[1], g.MR), (hi[0], hi[1], g.MR + g.MH), body_name=nm, operation="new")
-        mags.append(nm)
-
-    STAGES["window+magnets"] = len(cmds)
-    # 8. basket
-    BY0, BY1 = g.BY0, g.BY1
-    bx = g.BL / 2
-    box("Basket block", (-bx, BY0, g.BZ0), (bx, BY1, g.BZ0 + g.BD), body_name="Basket", operation="new")
-    box("Basket hollow", (-bx + g.BW, BY0 + g.BB, g.BZ0 + g.BW), (bx - g.BW, BY1 + 1, g.BZ0 + g.BD - g.BW),
-        operation="cut", targets=["Basket"])
-    yc = -yo + T + g.RAIL_H                   # slot ceiling = rail top
-    slope = (g.RW1 - g.RW0) / 2 / g.RAIL_H    # half-width change per mm of height
-    hw_ceil = g.RW1 / 2 + g.RC
-    hw_under = hw_ceil - slope * g.SD
-    hw_low = hw_under - slope * 1.0
-    for side, xc in (("L", -g.RX), ("R", g.RX)):
-        poly("XY", g.BZ0 - 1, [(xc - hw_low, BY0 - 1), (xc + hw_low, BY0 - 1), (xc + hw_ceil, yc), (xc - hw_ceil, yc)],
-             f"Basket slot {side} sketch")
-        c("solid.extrude", distance=r(g.BD + 2), operation="cut", targets=["Basket"], name=f"Basket slot {side}")
-
-    # 8b. legs, separate parts glued under the bottom wall
-    for side, xc in (("L", -g.LEG_X), ("R", g.LEG_X)):
-        box(f"Leg {side}", (xc - g.LEG_L / 2, -yo - g.LEG_H, g.LEG_Z0), (xc + g.LEG_L / 2, -yo, g.LEG_Z0 + g.LEG_D),
-            body_name=f"Leg {side}", operation="new")
-        c("solid.fillet", edges=[[r(xc), r(-yo - g.LEG_H), r(g.LEG_Z0 + g.LEG_D)]], radius=r(g.LEG_R),
-          name=f"Leg {side} rolling edge")
-
-    STAGES["basket"] = len(cmds)
-    # 9. magnet test coupon: a wall stub with 1 pocket, pull hole through the wall
-    cx0, cy0 = COUPON_AT
-    L, H = COUPON_L, COUPON_H
-    box("Coupon block", (cx0 - L / 2, cy0, 0), (cx0 + L / 2, cy0 + g.BST, H), body_name="Coupon", operation="new")
-    c("sketch.create", plane="XY", offset=-1, name="Coupon pockets sketch")
-    for dx in (0.0,):
-        c("sketch.line", points=[[r(u), r(v)] for u, v in pocket_rect(cx0 + dx, cy0 + g.N_MAG, "x", g.PL, g.PW)],
-          closed=True)
-    c("sketch.finish")
-    c("solid.extrude", distance=r(g.PD + 1), operation="cut", targets=["Coupon"], name="Coupon pockets")
-    c("solid.cylinder", diameter=COUPON_HOLE, height=r(g.BST + 2), base=[r(cx0), r(cy0 - 1), r(H - 6)],
-      axis=[0, 1, 0], operation="cut", targets=["Coupon"], name="Coupon pull hole")
-    STAGES["coupon"] = len(cmds)
+    for i, (dx, dy) in enumerate(g.DISCS, 1):
+        mags.append(f"Disc {i}")
+        c("solid.cylinder", diameter=P["disc"][0], height=P["disc"][1], base=[r(dx), r(dy), 0], axis=[0, 0, 1], operation="new", body_name=mags[-1], name=mags[-1])
+    # two baskets, plain open-topped boxes
+    z0, z1 = P["basket_z"]; w, fl = P["basket_wall"], P["basket_floor"]; y0 = g.FLOOR
+    for s, n in ((-1, "Basket L"), (1, "Basket R")):
+        a, b = sorted((s*g.BX0, s*g.BX1))
+        box(n+" block", (a, y0, z0), (b, g.BTOP, z1), body_name=n, operation="new")
+        cut(n+" hollow", (a+w, y0+fl, z0+w), (b-w, g.BTOP+1, z1-w), n)
+    cx = 230
+    # slide test bar: 4 discs and a diamond hole for hanging a weight
+    cy = -100
+    box("Test bar block", (cx-32, cy, 0), (cx+32, cy+T, 18), body_name="Disc test bar", operation="new")
+    for i, dx in enumerate((-24, -8, 8, 24), 1):
+        c("solid.cylinder", diameter=r(2*g.DR), height=r(g.DD+1), base=[cx+dx, cy+T/2, -1], axis=[0, 0, 1], operation="cut", targets=["Disc test bar"], name=f"Test bar pocket {i}")
+    poly("XZ", cy-1, [[(cx-3.5, -10), (cx, -6.5), (cx+3.5, -10), (cx, -13.5)]], "Test bar hole sketch")
+    c("solid.extrude", distance=T+2, operation="cut", targets=["Disc test bar"], name="Test bar hole")
     return mags
 
+PRINT = {"Corner TL": ("corner_TL", (-XO+8, 100, ZT)), "Corner TR": ("corner_TR", (XO-8, 100, ZT)),
+         "Corner BL": ("corner_BL", (-XO+8, -100, ZT)), "Corner BR": ("corner_BR", (XO-8, -100, ZT)),
+         "Basket L": ("basket", (-(g.BX0+g.BX1)/2, g.FLOOR, 17)), "Disc test bar": ("disc_test_bar", (230, -95, 18))}
 
-SEAM_CLEAR_W = 0.2   # groove wider than the tongue (total, across the wall)
-SEAM_CLEAR_D = 0.3   # groove deeper and longer than the tongue
-STAGES = {}
-COUPON_AT = (220.0, -150.0)
-COUPON_L, COUPON_H, COUPON_HOLE = 36.0, 18.0, 5.0
+STEP = "cad/reference/prusa-core-one-side-panels.step"       # not in git: see cad/reference/SOURCES.md
+def structure(mags, ref):
+    for n, d in (("PETG", P["petg_density"]), ("Cast acrylic (PMMA)", P["acrylic_density"]), ("NdFeB", P["magnet_density"])):
+        c("material.create", name=n, density_g_cm3=d)
+    for n in ("Cover", "Test pieces"): c("component.create", name=n, parent="root", activate=False)
+    parts = [(n, "Cover", n, "PETG", "normal", f"PCO-FC-{n[-2:]}", "Frame corner, glued half laps" + (", hand hold" if n[-2] == "T" else "")) for n in CORNERS]
+    parts += [("Window sheet", "Cover", "Window", "Cast acrylic (PMMA)", "purchased", "PCO-FC-WIN", f"3 mm clear cast acrylic, {P['window_w']} x {P['window_h']} mm, cut from A3")]
+    parts += [(m+" (8x3)", "Cover", m, "NdFeB", "purchased", "8x3 disc", "Disc magnet 8 mm dia x 3 mm, rated 1.25 kg pull; modelled from the listing") for m in mags]
+    parts += [("Desiccant basket L", "Cover", "Basket L", "PETG", "normal", "PCO-FC-BSK", "Desiccant basket, glued in after the window, same part both sides"),
+              ("Desiccant basket R", "Cover", "Basket R", "PETG", "normal", "PCO-FC-BSK", "Desiccant basket, glued in after the window, same part both sides"),
+              ("Disc slide test bar", "Test pieces", "Disc test bar", "PETG", "normal", "PCO-FC-BAR", "Holds 4 discs; hang a weight to measure the real grip")]
+    for comp, par, body, mat, bt, pn, desc in parts:
+        c("component.create", name=comp, parent=par, activate=False)
+        c("component.move_bodies", component=comp, bodies=[body])
+        c("component.metadata.set", component=comp, part_number=pn, description=desc, bom_type=bt, material=mat)
+        c("material.assign", bodies=[body], material=mat)
+    for n, pn, d in (("Cover", "PCO-FC-100", "Spool cover: glued frame, window, magnets"), ("Test pieces", "PCO-FC-900", "Not part of the cover")):
+        c("component.metadata.set", component=n, part_number=pn, description=d, bom_type="normal")
+    if not ref: return
+    c("material.create", name="Reference (massless)", density_g_cm3=0.001)
+    c("component.create", name="Printer (reference)", parent="root", activate=False)
+    c("component.metadata.set", component="Printer (reference)", part_number="REF", description="Prusa CORE One right side panel, for reference only", bom_type="reference")
+    # Prusa's panel: STEP (x, y, z) -> model (y - 0.30, z - 151.70, x - 206); body 0 is the right-hand panel
+    c("component.activate", component="Printer (reference)")
+    c("file.insert_step", path=STEP, name="Prusa side panel", link=False, flatten=True, body_index=0,
+      matrix=[0, 1, 0, r(158.63-g.CX+0.005), 0, 0, 1, r(73.80-g.CZ), 1, 0, 0, -206.0])
+    c("component.activate", component="root")
 
-PRINTED = {
-    # body: (stl name, point on its print face)
-    "Corner TL": ("corner_TL_grip_tongues", (-xo + 4.5, 100.0, ZT)),
-    "Corner TR": ("corner_TR_grip_grooves", (xo - 4.5, 100.0, ZT)),
-    "Corner BL": ("corner_BL_rail_grooves", (-xo + 4.5, -100.0, ZT)),
-    "Corner BR": ("corner_BR_rail_tongues", (xo - 4.5, -100.0, ZT)),
-    "Basket": ("basket", (0.0, g.BY0, g.BZ0 + g.BD / 2)),
-    "Coupon": ("magnet_coupon", (COUPON_AT[0] + COUPON_L / 2 - 2, COUPON_AT[1] + g.BST / 2, COUPON_H)),
-    "Leg L": ("leg", (-g.LEG_X - g.LEG_L / 2, -yo - g.LEG_H / 2, g.LEG_Z0 + g.LEG_D / 2)),   # print 2; Leg R is identical
-}
+def finish(mags, panel):
+    if panel:
+        c("body.rename", body=panel, name=PANEL)
+        c("material.assign", bodies=[PANEL], material="Reference (massless)")
+        c("component.metadata.set", component="Prusa side panel", part_number="REF-PANEL", description="Prusa CORE One right side panel (Prusa Research, GPL-3.0)", bom_type="reference",
+      properties={"source": "printables.com/model/1086498"})
+    c("appearance.assign", bodies=CORNERS+["Disc test bar"], color="#f26a21")
+    c("appearance.assign", bodies=["Basket L", "Basket R"], color="#c4500f"); c("appearance.assign", bodies=["Window"], color="#9fd3ea", opacity=0.25)
+    c("appearance.assign", bodies=mags, color="#8c939b")
+    if panel: c("appearance.assign", bodies=[PANEL], color="#2b2d30")
+    kids = [n+":1" for n in CORNERS] + ["Window sheet:1"] + [m+" (8x3):1" for m in mags] + ["Desiccant basket L:1", "Desiccant basket R:1"]
+    c("joint.rigid_group", occurrences=["Cover:1"]+kids+["Test pieces:1", "Disc slide test bar:1"] + (["Printer (reference):1", "Prusa side panel:1"] if panel else []), name="Cover (rigid)")
+    c("document.metadata.set", values={"project": "Prusa CORE One spool cover", "part_number": "PCO-FC", "revision": "v4",
+      "description": "Generated by tools/build_cad.py from design/parameters.json; edits made in the app are lost on rebuild."})
+    for b, (_, pt) in PRINT.items(): c("body.print_face", body=b, point=[r(v) for v in pt])
+    if panel: return                      # the panel-free build writes the files
+    for b, (s, _) in PRINT.items(): c("file.export", path=f"cad/stl/{s}.stl", bodies=[b], lay_on_print_faces=True, chord=0.02)
+    c("file.export_step", path="cad/pco_filament_cover.step", bodies=list(PRINT)+["Basket R", "Window"]+mags)
 
-
-# ------------------------------------------------------------------ assembly structure, looks, metadata
-REPO = "github.com/justinberi/pco_filament_cover"
-PETG_C, ACRYL_C, MAG_C = "#f26a21", "#9fd3ea", "#8c939b"
-
-
-def structure(mags):
-    c("material.create", name="PETG", density_g_cm3=P["petg_density"])
-    c("material.create", name="Cast acrylic (PMMA)", density_g_cm3=P["acrylic_density"])
-    c("material.create", name="NdFeB", density_g_cm3=P["magnet_density"])
-
-    c("component.create", name="Cover", parent="root", activate=False)            # first: grounded
-    c("component.create", name="Basket assembly", parent="root", activate=False)
-    c("component.create", name="Test pieces", parent="root", activate=False)
-
-    corners = {
-        "Corner TL": "Top-left corner: finger pull, tongues on both seams",
-        "Corner TR": "Top-right corner: finger pull, grooves on both seams",
-        "Corner BL": "Bottom-left corner: basket rail + stop, grooves on both seams",
-        "Corner BR": "Bottom-right corner: basket rail + stop, tongues on both seams",
-    }
-    parts = []   # (component, parent, bodies, metadata)
-    for nm, desc in corners.items():
-        stl = PRINTED[nm][0]
-        parts.append((nm, "Cover", [nm], dict(
-            part_number=f"PCO-FC-{nm[-2:]}", description=desc, bom_type="normal", material="PETG",
-            properties={"process": "FDM, front face down, no supports", "stl": f"cad/stl/{stl}.stl"})))
-    parts.append(("Window", "Cover", ["Window"], dict(
-        part_number="PCO-FC-WIN", bom_type="purchased", material="cast acrylic",
-        description=f"Cast acrylic sheet {g.WIN_W:g} x {g.WIN_H:g} x {g.WT:g} mm, clear, cut to size",
-        properties={"source": "any plastics cutter (cut-to-size)", "tolerance": "+/-1 mm cut, 2.7-3.3 thick OK"})))
-    mag_meta = dict(part_number="19x7x1.5 block", bom_type="purchased", material="NdFeB",
-                    description="Block magnet 19 x 7 x 1.5 mm, magnetised through the 1.5 mm side (on hand)",
-                    properties={"model": "modelled from the owner's dimensions"})
-    for m in mags:
-        parts.append((m.replace("Magnet wall", "Wall magnet"), "Cover", [m], mag_meta))
-    for side, word in (("L", "left"), ("R", "right")):
-        parts.append((f"Leg {word}", "Cover", [f"Leg {side}"], dict(
-            part_number="PCO-FC-LEG", bom_type="normal", material="PETG",
-            description=f"Leg {g.LEG_L:g} x {g.LEG_D:g} x {g.LEG_H:g} mm, front edge R{g.LEG_R:g}, glued under the bottom wall",
-            properties={"process": "FDM, on its end, print 2, no supports", "stl": "cad/stl/leg.stl"})))
-    parts.append(("Basket", "Basket assembly", ["Basket"], dict(
-        part_number="PCO-FC-BSK", bom_type="normal", material="PETG",
-        description=f"Desiccant basket {g.BL:g} x {g.BD:g} x {g.BH:g} mm, dovetail slots",
-        properties={"process": "FDM, underside down, no supports", "stl": "cad/stl/basket.stl"})))
-    parts.append(("Magnet test coupon", "Test pieces", ["Coupon"], dict(
-        part_number="PCO-FC-CPN", bom_type="normal", material="PETG",
-        description="Wall stub with 1 magnet pocket: check the magnet fits flush, before the big parts",
-        properties={"process": "FDM, print 1", "stl": "cad/stl/magnet_coupon.stl"})))
-
-    for comp, parent, bodies, meta in parts:
-        c("component.create", name=comp, parent=parent, activate=False)
-        c("component.move_bodies", component=comp, bodies=bodies)
-        c("component.metadata.set", component=comp, **meta)
-
-    c("component.metadata.set", component="Cover", part_number="PCO-FC-100", bom_type="normal",
-      description="Magnetic side cover: 4 glued PETG corners, acrylic window, 6 magnets, 2 glued-on legs")
-    c("component.metadata.set", component="Basket assembly", part_number="PCO-FC-200", bom_type="normal",
-      description="Desiccant basket; slides on the floor rails to the stops")
-    c("component.metadata.set", component="Test pieces", part_number="PCO-FC-900", bom_type="normal",
-      description="Print-first test pieces (not part of the cover)")
-    c("document.metadata.set", values={
-        "project": "Prusa CORE One magnetic filament side cover", "part_number": "PCO-FC", "revision": "v3",
-        "description": f"Generated by tools/build_cad.py from design/parameters.json ({REPO}). "
-                       "Edits made in the app are lost on the next rebuild: change parameters.json instead.",
-        "license": "see LICENSE"})
-
-    printed = [b for b in PRINTED] + ["Leg R"]
-    c("material.assign", bodies=printed, material="PETG")
-    c("material.assign", bodies=["Window"], material="Cast acrylic (PMMA)")
-    c("material.assign", bodies=mags, material="NdFeB")
-    c("appearance.assign", bodies=[b for b in printed if b != "Basket"], color=PETG_C)
-    c("appearance.assign", bodies=["Basket"], color="#c4500f")
-    c("appearance.assign", bodies=["Window"], color=ACRYL_C, opacity=0.3)
-    c("appearance.assign", bodies=mags, color=MAG_C)
-
-    cover_occ = ["Cover:1"] + [f"{comp}:1" for comp, parent, _, _ in parts if parent == "Cover"] + \
-                ["Test pieces:1", "Magnet test coupon:1"]
-    c("joint.rigid_group", occurrences=cover_occ, name="Cover (rigid)")
-    c("joint.rigid_group", occurrences=["Basket assembly:1"] +
-      [f"{comp}:1" for comp, parent, _, _ in parts if parent == "Basket assembly"], name="Basket (rigid)")
-    o = [0, r(g.BY0), r(g.BZ0 + g.BD)]
-    c("joint.create", type="slider", name="Basket slide", flip=True, limits=[[-r(g.BZ0 + g.BD), 0]],
-      a={"occurrence": "Cover:1", "point": o, "z": [0, 0, 1]},
-      b={"occurrence": "Basket assembly:1", "point": o, "z": [0, 0, 1]})
-
-    for body, (stl, pt) in PRINTED.items():
-        c("body.print_face", body=body, point=[r(v) for v in pt])
-
-
-def exports():
-    for body, (stl, _) in PRINTED.items():
-        c("file.export", path=f"cad/stl/{stl}.stl", bodies=[body], lay_on_print_faces=True, chord=0.02)
-    c("file.export", path="cad/pco_filament_cover.step")
-
-
-SLIDE_OUT = -(g.BZ0 + g.BD)
-CHECKS = [   # run on the saved design by tools/make_cad.sh; tools/check_model.py reads the results by index
-    {"command": "joint.list", "params": {"summary": True, "moving_only": True, "dof_free_only": True}},
-    {"command": "body.print_faces", "params": {"bodies": list(PRINTED)}},
-    {"command": "inspect.interference", "params": {"budget_s": 600}},
-    {"command": "joint.drive", "params": {"joint": "Basket slide", "value": SLIDE_OUT}},
-    {"command": "inspect.measure", "params": {"bodies": ["Basket"]}},
-    {"command": "joint.drive", "params": {"joint": "Basket slide", "value": 0}},
-    {"command": "inspect.measure", "params": {}},
-    {"command": "motion.study", "params": {"name": "Basket out and back", "steps": 40,
-                                           "keys": [{"joint": "Basket slide",
-                                                     "points": [[0, 0], [20, SLIDE_OUT], [40, 0]]}]}},
-    {"command": "motion.interference", "params": {"study": "Basket out and back", "occurrences": ["Basket assembly:1"],
-                                                  "against": ["Cover:1"], "budget_s": 600}},
-    {"command": "assembly.mass_properties", "params": {}},
-    {"command": "assembly.bom", "params": {"levels": "flat", "mass": True, "path": "cad/bom_from_model.csv"}},
-]
-
-
-def expected():
-    return {
-        "frame_shell_mm3": r(frame_volume()),
-        "magnet_bosses_mm3": r(len(MAG_POCKETS) * g.BSL * (g.poly_area(g.magnet_boss()) - g.poly_area(
-            [(T, 0), (g.MBT, 0), (g.MBT, g.MBH), (T, g.MBT_Z)]))),
-        "magnet_pockets_mm3": r(len(MAG_POCKETS) * g.PL * g.PW * g.PD),
-        "grip_bump_area_mm2": r(g.poly_area(g.grip_bump())),
-        "rail_section_area_mm2": r(g.poly_area(g.rail_section())),
-        "outside": [2 * xo, 2 * yo, ZT],
-    }
-
-
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    mags = build()
-    structure(mags)
-    STAGES["structure"] = len(cmds)
-    exports()
-    script = {"commands": cmds}
-    (OUT / "cover.json").write_text(json.dumps(script, indent=1) + "\n")
-    (OUT / "checks.json").write_text(json.dumps({"commands": CHECKS}, indent=1) + "\n")
-    meta = {"printed": PRINTED, "magnets": mags, "expected": expected(), "stages": STAGES}
-    for label, n in STAGES.items():   # truncated scripts for stage checks
-        (OUT / "stages").mkdir(exist_ok=True)
-        (OUT / "stages" / f"{n:04d}_{label.replace(' ', '_').replace('+', '_')}.json").write_text(
-            json.dumps({"commands": cmds[:n]}) + "\n")
-    (OUT / "build_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
-    print(f"{len(cmds)} commands -> {OUT / 'cover.json'}")
-    print(json.dumps(meta["expected"], indent=1))
-
-
+CHECKS = [("joint.list", {"summary": True, "moving_only": True, "dof_free_only": True}), ("body.print_faces", {"bodies": list(PRINT)}),
+          ("inspect.interference", {"budget_s": 600}), ("inspect.measure", {}),
+          ("assembly.bom", {"levels": "flat", "mass": True, "path": "cad/bom_from_model.csv"})]
 if __name__ == "__main__":
-    main()
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT/"with_panel.json").unlink(missing_ok=True)
+    for name, ref in [("cover", False)] + ([("with_panel", True)] if (g.ROOT/STEP).exists() else []):
+        cmds.clear(); m = build(); structure(m, ref)
+        finish(m, "Sestava Box A2 v22: Bo\u010dnice prav\u00e1 zapu\u0161t\u011bn\u00e1 A8 v51" if ref else None)
+        (OUT/f"{name}.json").write_text(json.dumps({"commands": cmds}, indent=1)+"\n"); print(name, len(cmds), "commands")
+    (OUT/"checks.json").write_text(json.dumps({"commands": [{"command": a, "params": b} for a, b in CHECKS]}, indent=1)+"\n")

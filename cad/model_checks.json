@@ -1,107 +1,34 @@
 [
   {
     "conflicts": [],
-    "dof": [
-      {
-        "dof": 1,
-        "occurrence": 95
-      },
-      {
-        "dof": 1,
-        "occurrence": 138
-      }
-    ],
+    "dof": [],
     "errors": [],
     "fixed": [
       0,
-      93
+      83
     ],
     "floating": [],
-    "joints": [
-      {
-        "a": 93,
-        "b": 95,
-        "flip": true,
-        "frame_a": {
-          "origin": [
-            0.0,
-            -147.8,
-            80.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "frame_b": {
-          "origin": [
-            0.0,
-            -147.8,
-            80.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "id": 159,
-        "name": "Basket slide",
-        "offset": 0.0,
-        "offset_axis_world": [
-          0.0,
-          0.0,
-          1.0
-        ],
-        "offset_xy": [
-          0.0,
-          0.0
-        ],
-        "suppressed": false,
-        "type": "slider",
-        "values": [
-          {
-            "dynamics": null,
-            "limits": [
-              -80.0,
-              0.0
-            ],
-            "name": "distance",
-            "unit": "mm",
-            "value": 0.0
-          }
-        ],
-        "visible": true
-      }
-    ],
+    "joints": [],
     "links": [],
     "omitted": {
       "by_type": {
-        "rigid": 16
+        "rigid": 31
       },
-      "dof": 17,
-      "joints": 16
+      "dof": 33,
+      "joints": 31
     },
     "origins": [],
     "summary": {
       "by_type": {
-        "rigid": 16,
-        "slider": 1
+        "rigid": 31
       },
-      "joints": 17,
+      "joints": 31,
       "rigid_groups": [
         {
-          "component": 92,
-          "joints": 13,
-          "members": 14,
+          "component": 82,
+          "joints": 27,
+          "members": 28,
           "name": "Cover"
-        },
-        {
-          "component": 94,
-          "joints": 1,
-          "members": 2,
-          "name": "Basket assembly"
         }
       ],
       "suppressed": 0
@@ -131,92 +58,87 @@
         "status": "set"
       },
       {
-        "body": "Basket",
-        "face": "F78:-y",
+        "body": "Basket L",
+        "face": "F71:-y",
         "status": "set"
       },
       {
-        "body": "Coupon",
-        "face": "F88:+z",
-        "status": "set"
-      },
-      {
-        "body": "Leg L",
-        "face": "F84:-x",
+        "body": "Disc test bar",
+        "face": "F75:+z",
         "status": "set"
       }
     ]
   },
   {
-    "boolean_ms": 438.771,
+    "boolean_ms": 2630.844,
     "budget_exceeded": false,
     "budget_s": 600.0,
-    "checked": 15,
+    "checked": 29,
     "count": 0,
     "interferences": [],
-    "ms": 5585.785,
+    "ms": 50359.636,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 20,
-    "pairs_cleared": 8,
+    "pairs_candidate": 56,
+    "pairs_cleared": 2,
     "pairs_excluded": 0,
-    "pairs_intersected": 12,
+    "pairs_intersected": 54,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
-        "a": "Corner TR",
+        "a": "Prusa right side panel",
+        "b": "Corner TR",
+        "boolean_ms": 226.046,
+        "ms": 226.057,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Corner TL",
+        "boolean_ms": 207.03,
+        "ms": 207.052,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Disc 3",
+        "boolean_ms": 119.15,
+        "ms": 119.174,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Disc 2",
+        "boolean_ms": 115.423,
+        "ms": 115.431,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Disc 4",
+        "boolean_ms": 108.003,
+        "ms": 108.013,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Corner BL",
+        "boolean_ms": 102.072,
+        "ms": 102.079,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Corner BL",
         "b": "Corner BR",
-        "boolean_ms": 67.486,
-        "ms": 67.494,
+        "boolean_ms": 94.255,
+        "ms": 94.271,
         "tessellate_ms": 0.0
       },
       {
         "a": "Corner TL",
         "b": "Corner TR",
-        "boolean_ms": 63.2,
-        "ms": 63.22,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Corner TL",
-        "b": "Corner BL",
-        "boolean_ms": 61.175,
-        "ms": 61.181,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Corner BL",
-        "b": "Corner BR",
-        "boolean_ms": 58.247,
-        "ms": 58.255,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Basket",
-        "b": "Corner BR",
-        "boolean_ms": 33.942,
-        "ms": 33.95,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Corner TL",
-        "b": "Window",
-        "boolean_ms": 25.377,
-        "ms": 25.384,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Corner BL",
-        "b": "Leg L",
-        "boolean_ms": 23.535,
-        "ms": 23.55,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Corner BL",
-        "b": "Window",
-        "boolean_ms": 23.491,
-        "ms": 23.496,
+        "boolean_ms": 92.517,
+        "ms": 92.528,
         "tessellate_ms": 0.0
       }
     ],
@@ -226,548 +148,272 @@
     "unchecked": []
   },
   {
-    "conflicts": [],
-    "dof": [
-      {
-        "dof": 0,
-        "occurrence": 0
-      },
-      {
-        "dof": 0,
-        "occurrence": 93
-      },
-      {
-        "dof": 1,
-        "occurrence": 95
-      },
-      {
-        "dof": 0,
-        "occurrence": 97
-      },
-      {
-        "dof": 0,
-        "occurrence": 99
-      },
-      {
-        "dof": 0,
-        "occurrence": 102
-      },
-      {
-        "dof": 0,
-        "occurrence": 105
-      },
-      {
-        "dof": 0,
-        "occurrence": 108
-      },
-      {
-        "dof": 0,
-        "occurrence": 111
-      },
-      {
-        "dof": 0,
-        "occurrence": 114
-      },
-      {
-        "dof": 0,
-        "occurrence": 117
-      },
-      {
-        "dof": 0,
-        "occurrence": 120
-      },
-      {
-        "dof": 0,
-        "occurrence": 123
-      },
-      {
-        "dof": 0,
-        "occurrence": 126
-      },
-      {
-        "dof": 0,
-        "occurrence": 129
-      },
-      {
-        "dof": 0,
-        "occurrence": 132
-      },
-      {
-        "dof": 0,
-        "occurrence": 135
-      },
-      {
-        "dof": 1,
-        "occurrence": 138
-      },
-      {
-        "dof": 0,
-        "occurrence": 141
-      }
-    ],
-    "errors": [],
-    "fixed": [
-      0,
-      93
-    ],
-    "joint": 159,
-    "moved": true,
-    "requested": [
-      {
-        "dynamics": null,
-        "limits": [
-          -80.0,
-          0.0
-        ],
-        "name": "distance",
-        "unit": "mm",
-        "value": -80.0
-      }
-    ],
-    "stopped_by_contact": null,
-    "stopped_by_loop": null,
-    "values": [
-      {
-        "dynamics": null,
-        "limits": [
-          -80.0,
-          0.0
-        ],
-        "name": "distance",
-        "unit": "mm",
-        "value": -80.0
-      }
-    ]
-  },
-  {
     "bodies": [
       {
-        "area_mm2": 49844.45532825065,
+        "area_mm2": 394151.6242572728,
         "bbox": {
           "max": [
-            90.0,
-            -115.8,
-            0.0
+            182.01094584045143,
+            177.02760079408932,
+            0.0013521520412496102
           ],
           "min": [
-            -90.0,
-            -147.8,
-            -60.0
+            -181.98905415955164,
+            -185.00551003115575,
+            -80.9987293591155
           ]
         },
         "center_of_mass": [
-          1.8420288120091032e-14,
-          -140.9003922587841,
-          -29.99999999999998
+          -0.05350312608613417,
+          -8.293659011929066,
+          -43.77851305184595
         ],
         "closed": true,
-        "density_g_cm3": 1.27,
-        "edges": 48,
+        "density_g_cm3": 0.001,
+        "edges": 356,
         "face_types": {
-          "plane": 19
+          "cylinder": 50,
+          "other": 12,
+          "plane": 76
         },
-        "faces": 19,
+        "faces": 138,
         "kernel": {
-          "edges": 48,
-          "faces": 19,
+          "edges": 372,
+          "faces": 138,
           "shells": 1,
-          "vertices": 32
+          "vertices": 236
         },
-        "mass_g": 104.16559272250005,
-        "material": "PETG",
+        "mass_g": 0.1956333047251743,
+        "material": "Reference (massless)",
         "measured_by": "smlib",
-        "name": "Basket",
+        "name": "Prusa right side panel",
         "notes": [],
-        "vertices": 32,
-        "volume_mm3": 82020.15175000003
-      }
-    ],
-    "body_count": 1,
-    "total": {
-      "area_mm2": 49844.45532825065,
-      "edges": 48,
-      "faces": 19,
-      "mass_g": 104.16559272250005,
-      "open_bodies_skipped": 0,
-      "vertices": 32,
-      "volume_mm3": 82020.15175000003
-    }
-  },
-  {
-    "conflicts": [],
-    "dof": [
-      {
-        "dof": 0,
-        "occurrence": 0
+        "vertices": 220,
+        "volume_mm3": 195633.3047251743
       },
       {
-        "dof": 0,
-        "occurrence": 93
-      },
-      {
-        "dof": 1,
-        "occurrence": 95
-      },
-      {
-        "dof": 0,
-        "occurrence": 97
-      },
-      {
-        "dof": 0,
-        "occurrence": 99
-      },
-      {
-        "dof": 0,
-        "occurrence": 102
-      },
-      {
-        "dof": 0,
-        "occurrence": 105
-      },
-      {
-        "dof": 0,
-        "occurrence": 108
-      },
-      {
-        "dof": 0,
-        "occurrence": 111
-      },
-      {
-        "dof": 0,
-        "occurrence": 114
-      },
-      {
-        "dof": 0,
-        "occurrence": 117
-      },
-      {
-        "dof": 0,
-        "occurrence": 120
-      },
-      {
-        "dof": 0,
-        "occurrence": 123
-      },
-      {
-        "dof": 0,
-        "occurrence": 126
-      },
-      {
-        "dof": 0,
-        "occurrence": 129
-      },
-      {
-        "dof": 0,
-        "occurrence": 132
-      },
-      {
-        "dof": 0,
-        "occurrence": 135
-      },
-      {
-        "dof": 1,
-        "occurrence": 138
-      },
-      {
-        "dof": 0,
-        "occurrence": 141
-      }
-    ],
-    "errors": [],
-    "fixed": [
-      0,
-      93
-    ],
-    "joint": 159,
-    "moved": true,
-    "requested": [
-      {
-        "dynamics": null,
-        "limits": [
-          -80.0,
-          0.0
-        ],
-        "name": "distance",
-        "unit": "mm",
-        "value": 0.0
-      }
-    ],
-    "stopped_by_contact": null,
-    "stopped_by_loop": null,
-    "values": [
-      {
-        "dynamics": null,
-        "limits": [
-          -80.0,
-          0.0
-        ],
-        "name": "distance",
-        "unit": "mm",
-        "value": 0.0
-      }
-    ]
-  },
-  {
-    "bodies": [
-      {
-        "area_mm2": 2528.806539202437,
+        "area_mm2": 4504.326534685853,
         "bbox": {
           "max": [
-            238.0,
-            -140.4,
+            262.0,
+            -89.5,
             18.0
           ],
           "min": [
-            202.0,
-            -150.0,
-            0.0
+            198.0,
+            -100.0,
+            -4.440892098500726e-16
           ]
         },
         "center_of_mass": [
-          220.0,
-          -145.2,
-          9.214798873138708
+          230.0,
+          -94.75,
+          9.413214723021067
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 27,
+        "edges": 36,
         "face_types": {
-          "cylinder": 1,
-          "plane": 11
+          "cylinder": 4,
+          "plane": 14
         },
-        "faces": 12,
+        "faces": 18,
         "kernel": {
-          "edges": 27,
-          "faces": 12,
+          "edges": 36,
+          "faces": 18,
           "shells": 1,
-          "vertices": 18
+          "vertices": 24
         },
-        "mass_g": 7.380122959796456,
+        "mass_g": 14.203557903362212,
         "material": "PETG",
         "measured_by": "smlib",
-        "name": "Coupon",
+        "name": "Disc test bar",
         "notes": [],
-        "vertices": 18,
-        "volume_mm3": 5811.120440784611
+        "vertices": 24,
+        "volume_mm3": 11183.903860915128
       },
       {
-        "area_mm2": 49844.45532825065,
+        "area_mm2": 44098.04188502667,
         "bbox": {
           "max": [
-            90.0,
-            -115.8,
-            80.0
+            10.0,
+            162.0,
+            40.0
           ],
           "min": [
-            -90.0,
-            -147.8,
-            20.0
+            -174.0,
+            -10.0,
+            -4.440892098500644e-16
           ]
         },
         "center_of_mass": [
-          1.8420288120091032e-14,
-          -140.9003922587841,
-          50.00000000000002
+          -119.71725895585101,
+          113.28981433753509,
+          21.546038142772506
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 48,
+        "edges": 96,
         "face_types": {
-          "plane": 19
+          "cylinder": 8,
+          "plane": 32
         },
-        "faces": 19,
+        "faces": 40,
         "kernel": {
-          "edges": 48,
-          "faces": 19,
+          "edges": 96,
+          "faces": 40,
           "shells": 1,
-          "vertices": 32
+          "vertices": 64
         },
-        "mass_g": 104.16559272250005,
-        "material": "PETG",
-        "measured_by": "smlib",
-        "name": "Basket",
-        "notes": [],
-        "vertices": 32,
-        "volume_mm3": 82020.15175000003
-      },
-      {
-        "area_mm2": 76546.05544445323,
-        "bbox": {
-          "max": [
-            4.000000000000001,
-            153.0,
-            106.60000000000001
-          ],
-          "min": [
-            -133.0,
-            -4.000000000000001,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -103.57634921751632,
-          102.95789217498393,
-          59.0917864181611
-        ],
-        "closed": true,
-        "density_g_cm3": 1.27,
-        "edges": 186,
-        "face_types": {
-          "plane": 69
-        },
-        "faces": 69,
-        "kernel": {
-          "edges": 186,
-          "faces": 69,
-          "shells": 1,
-          "vertices": 122
-        },
-        "mass_g": 155.9098729226666,
+        "mass_g": 195.73511673749033,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner TL",
         "notes": [],
-        "vertices": 122,
-        "volume_mm3": 122763.67946666661
+        "vertices": 64,
+        "volume_mm3": 154122.1391633782
       },
       {
-        "area_mm2": 76644.40612554536,
+        "area_mm2": 42073.80188502664,
         "bbox": {
           "max": [
-            133.0,
-            153.0,
-            106.60000000000001
+            174.0,
+            162.0,
+            40.0
           ],
           "min": [
-            -7.105427357601002e-15,
-            -3.552713678800501e-14,
-            0.0
+            0.0,
+            0.0,
+            -4.440892098500644e-16
           ]
         },
         "center_of_mass": [
-          104.23227229533467,
-          103.428935000147,
-          59.27534535043748
+          121.95769482664478,
+          115.24317834655463,
+          21.636109991854287
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 186,
+        "edges": 96,
         "face_types": {
-          "plane": 69
+          "cylinder": 8,
+          "plane": 32
         },
-        "faces": 69,
+        "faces": 40,
         "kernel": {
-          "edges": 186,
-          "faces": 69,
+          "edges": 96,
+          "faces": 40,
           "shells": 1,
-          "vertices": 122
+          "vertices": 64
         },
-        "mass_g": 153.2417477026665,
+        "mass_g": 184.95942073749043,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner TR",
         "notes": [],
-        "vertices": 122,
-        "volume_mm3": 120662.79346666654
+        "vertices": 64,
+        "volume_mm3": 145637.3391633783
       },
       {
-        "area_mm2": 71418.7109394433,
+        "area_mm2": 40828.258196446084,
         "bbox": {
           "max": [
-            7.105427357601002e-15,
             0.0,
-            106.60000000000002
+            0.0,
+            40.0
           ],
           "min": [
-            -133.0,
-            -153.0,
-            0.0
+            -165.0,
+            -162.0,
+            -4.440892098500627e-16
           ]
         },
         "center_of_mass": [
-          -99.95617765654971,
-          -112.10252615200412,
-          56.20358935624633
+          -119.499816657566,
+          -117.89059446461442,
+          21.68493626789102
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 163,
+        "edges": 81,
         "face_types": {
-          "plane": 60
+          "cylinder": 8,
+          "plane": 26
         },
-        "faces": 60,
+        "faces": 34,
         "kernel": {
-          "edges": 163,
-          "faces": 60,
+          "edges": 81,
+          "faces": 34,
           "shells": 1,
-          "vertices": 106
+          "vertices": 54
         },
-        "mass_g": 133.06430765030294,
+        "mass_g": 175.7013559226757,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner BL",
         "notes": [],
-        "vertices": 106,
-        "volume_mm3": 104775.04539393933
+        "vertices": 54,
+        "volume_mm3": 138347.52434856354
       },
       {
-        "area_mm2": 71320.36025835121,
+        "area_mm2": 42852.49819644608,
         "bbox": {
           "max": [
-            133.0,
-            4.0,
-            106.60000000000001
+            165.0,
+            10.0,
+            40.0
           ],
           "min": [
-            -4.0,
-            -153.0,
-            0.0
+            -10.0,
+            -162.0,
+            -4.440892098500627e-16
           ]
         },
         "center_of_mass": [
-          99.2868039052689,
-          -111.3909611098832,
-          56.05312553757463
+          117.29017946891867,
+          -115.6872687504117,
+          21.587571145400258
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 163,
+        "edges": 81,
         "face_types": {
-          "plane": 60
+          "cylinder": 8,
+          "plane": 26
         },
-        "faces": 60,
+        "faces": 34,
         "kernel": {
-          "edges": 163,
-          "faces": 60,
+          "edges": 81,
+          "faces": 34,
           "shells": 1,
-          "vertices": 106
+          "vertices": 54
         },
-        "mass_g": 135.732432870303,
+        "mass_g": 186.47705192267554,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner BR",
         "notes": [],
-        "vertices": 106,
-        "volume_mm3": 106875.93139393936
+        "vertices": 54,
+        "volume_mm3": 146832.32434856342
       },
       {
-        "area_mm2": 159360.0,
+        "area_mm2": 183582.0,
         "bbox": {
           "max": [
-            130.0,
-            150.0,
-            103.6
+            151.5,
+            148.5,
+            37.0
           ],
           "min": [
-            -130.0,
-            -150.0,
-            100.6
+            -151.5,
+            -148.5,
+            34.0
           ]
         },
         "center_of_mass": [
-          8.71696257436425e-15,
-          0.0,
-          102.10000000000001
+          -2.3684757858670005e-15,
+          4.736951571734001e-15,
+          35.5
         ],
         "closed": true,
         "density_g_cm3": 1.19,
@@ -782,2075 +428,925 @@
           "shells": 1,
           "vertices": 8
         },
-        "mass_g": 278.46,
+        "mass_g": 321.26787,
         "material": "Cast acrylic (PMMA)",
         "measured_by": "smlib",
         "name": "Window",
         "notes": [],
         "vertices": 8,
-        "volume_mm3": 234000.0
+        "volume_mm3": 269973.0
       },
       {
-        "area_mm2": 344.0,
+        "area_mm2": 175.92918860102893,
         "bbox": {
           "max": [
-            -90.5,
-            151.7,
-            1.5
+            -25.999999999999993,
+            160.75,
+            3.0000000000000004
           ],
           "min": [
-            -109.5,
-            144.7,
+            -34.00000000000001,
+            152.74999999999997,
             0.0
           ]
         },
         "center_of_mass": [
-          -100.0,
-          148.2,
-          0.75
+          -30.0,
+          156.75,
+          1.5
         ],
         "closed": true,
         "density_g_cm3": 7.5,
-        "edges": 12,
+        "edges": 3,
         "face_types": {
-          "plane": 6
+          "cylinder": 1,
+          "plane": 2
         },
-        "faces": 6,
+        "faces": 3,
         "kernel": {
-          "edges": 12,
-          "faces": 6,
+          "edges": 3,
+          "faces": 3,
           "shells": 1,
-          "vertices": 8
+          "vertices": 2
         },
-        "mass_g": 1.49625,
+        "mass_g": 1.1309733552923307,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Magnet wall 01",
+        "name": "Disc 1",
         "notes": [],
-        "vertices": 8,
-        "volume_mm3": 199.5
+        "vertices": 2,
+        "volume_mm3": 150.79644737231078
       },
       {
-        "area_mm2": 344.0,
+        "area_mm2": 175.92918860102893,
         "bbox": {
           "max": [
-            109.5,
-            151.7,
-            1.5
+            34.000000000000014,
+            160.75000000000003,
+            3.000000000000001
           ],
           "min": [
-            90.5,
-            144.7,
+            25.999999999999993,
+            152.74999999999997,
             0.0
           ]
         },
         "center_of_mass": [
-          100.0,
-          148.2,
-          0.75
+          30.0,
+          156.75,
+          1.5
         ],
         "closed": true,
         "density_g_cm3": 7.5,
-        "edges": 12,
+        "edges": 3,
         "face_types": {
-          "plane": 6
+          "cylinder": 1,
+          "plane": 2
         },
-        "faces": 6,
+        "faces": 3,
         "kernel": {
-          "edges": 12,
-          "faces": 6,
+          "edges": 3,
+          "faces": 3,
           "shells": 1,
-          "vertices": 8
+          "vertices": 2
         },
-        "mass_g": 1.49625,
+        "mass_g": 1.1309733552923305,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Magnet wall 02",
+        "name": "Disc 2",
         "notes": [],
-        "vertices": 8,
-        "volume_mm3": 199.5
+        "vertices": 2,
+        "volume_mm3": 150.79644737231075
       },
       {
-        "area_mm2": 344.0,
+        "area_mm2": 175.9291886010289,
         "bbox": {
           "max": [
-            131.7,
-            -100.5,
-            1.5
+            -71.0,
+            160.75000000000003,
+            3.000000000000001
           ],
           "min": [
-            124.69999999999999,
-            -119.5,
+            -79.00000000000001,
+            152.74999999999997,
             0.0
           ]
         },
         "center_of_mass": [
-          128.2,
-          -110.0,
-          0.75
+          -75.0,
+          156.75,
+          1.5
         ],
         "closed": true,
         "density_g_cm3": 7.5,
-        "edges": 12,
+        "edges": 3,
         "face_types": {
-          "plane": 6
+          "cylinder": 1,
+          "plane": 2
         },
-        "faces": 6,
+        "faces": 3,
         "kernel": {
-          "edges": 12,
-          "faces": 6,
+          "edges": 3,
+          "faces": 3,
           "shells": 1,
-          "vertices": 8
+          "vertices": 2
         },
-        "mass_g": 1.49625,
+        "mass_g": 1.13097335529233,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Magnet wall 03",
+        "name": "Disc 3",
         "notes": [],
-        "vertices": 8,
-        "volume_mm3": 199.5
+        "vertices": 2,
+        "volume_mm3": 150.79644737231067
       },
       {
-        "area_mm2": 344.0,
+        "area_mm2": 175.92918860102887,
         "bbox": {
           "max": [
-            131.7,
-            119.5,
-            1.5
+            79.00000000000001,
+            160.75000000000003,
+            3.0000000000000004
           ],
           "min": [
-            124.69999999999999,
-            100.5,
+            70.99999999999999,
+            152.74999999999997,
             0.0
           ]
         },
         "center_of_mass": [
-          128.2,
-          110.0,
-          0.75
+          75.0,
+          156.75,
+          1.5
         ],
         "closed": true,
         "density_g_cm3": 7.5,
-        "edges": 12,
+        "edges": 3,
         "face_types": {
-          "plane": 6
+          "cylinder": 1,
+          "plane": 2
         },
-        "faces": 6,
+        "faces": 3,
         "kernel": {
-          "edges": 12,
-          "faces": 6,
+          "edges": 3,
+          "faces": 3,
           "shells": 1,
-          "vertices": 8
+          "vertices": 2
         },
-        "mass_g": 1.49625,
+        "mass_g": 1.1309733552923296,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Magnet wall 04",
+        "name": "Disc 4",
         "notes": [],
-        "vertices": 8,
-        "volume_mm3": 199.5
+        "vertices": 2,
+        "volume_mm3": 150.7964473723106
       },
       {
-        "area_mm2": 344.0,
+        "area_mm2": 175.92918860102895,
         "bbox": {
           "max": [
-            -124.69999999999999,
-            -100.5,
-            1.5
+            -135.99999999999997,
+            160.75000000000003,
+            3.0000000000000004
           ],
           "min": [
-            -131.7,
-            -119.5,
+            -144.0,
+            152.74999999999997,
             0.0
           ]
         },
         "center_of_mass": [
-          -128.2,
-          -110.0,
-          0.75
+          -140.0,
+          156.75,
+          1.5000000000000002
         ],
         "closed": true,
         "density_g_cm3": 7.5,
-        "edges": 12,
+        "edges": 3,
         "face_types": {
-          "plane": 6
+          "cylinder": 1,
+          "plane": 2
         },
-        "faces": 6,
+        "faces": 3,
         "kernel": {
-          "edges": 12,
-          "faces": 6,
+          "edges": 3,
+          "faces": 3,
           "shells": 1,
-          "vertices": 8
+          "vertices": 2
         },
-        "mass_g": 1.49625,
+        "mass_g": 1.1309733552923302,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Magnet wall 05",
+        "name": "Disc 5",
         "notes": [],
-        "vertices": 8,
-        "volume_mm3": 199.5
+        "vertices": 2,
+        "volume_mm3": 150.79644737231072
       },
       {
-        "area_mm2": 344.0,
+        "area_mm2": 175.92918860102895,
         "bbox": {
           "max": [
-            -124.69999999999999,
-            119.5,
-            1.5
+            144.00000000000003,
+            160.75000000000003,
+            3.0
           ],
           "min": [
-            -131.7,
-            100.5,
+            136.0,
+            152.75,
             0.0
           ]
         },
         "center_of_mass": [
-          -128.2,
-          110.0,
-          0.75
+          140.0,
+          156.75,
+          1.4999999999999998
         ],
         "closed": true,
         "density_g_cm3": 7.5,
-        "edges": 12,
+        "edges": 3,
         "face_types": {
-          "plane": 6
+          "cylinder": 1,
+          "plane": 2
         },
-        "faces": 6,
+        "faces": 3,
         "kernel": {
-          "edges": 12,
-          "faces": 6,
+          "edges": 3,
+          "faces": 3,
           "shells": 1,
-          "vertices": 8
+          "vertices": 2
         },
-        "mass_g": 1.49625,
+        "mass_g": 1.1309733552923296,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Magnet wall 06",
+        "name": "Disc 6",
         "notes": [],
-        "vertices": 8,
-        "volume_mm3": 199.5
+        "vertices": 2,
+        "volume_mm3": 150.7964473723106
       },
       {
-        "area_mm2": 4625.398163397449,
+        "area_mm2": 175.9291886010289,
         "bbox": {
           "max": [
-            -70.0,
+            -25.999999999999993,
+            -152.74999999999997,
+            3.0000000000000004
+          ],
+          "min": [
+            -34.00000000000001,
+            -160.75000000000003,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -30.0,
+          -156.75,
+          1.4999999999999998
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923307,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 7",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737231078
+      },
+      {
+        "area_mm2": 175.9291886010289,
+        "bbox": {
+          "max": [
+            34.00000000000001,
+            -152.74999999999997,
+            3.0000000000000004
+          ],
+          "min": [
+            25.999999999999993,
+            -160.75000000000003,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          30.0,
+          -156.75,
+          1.4999999999999998
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923302,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 8",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.7964473723107
+      },
+      {
+        "area_mm2": 175.9291886010289,
+        "bbox": {
+          "max": [
+            -70.99999999999999,
+            -152.74999999999997,
+            3.0000000000000004
+          ],
+          "min": [
+            -79.00000000000001,
+            -160.75,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -75.0,
+          -156.75,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923287,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 9",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.7964473723105
+      },
+      {
+        "area_mm2": 175.9291886010289,
+        "bbox": {
+          "max": [
+            79.00000000000001,
+            -152.74999999999997,
+            3.0000000000000004
+          ],
+          "min": [
+            70.99999999999999,
+            -160.75,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          75.0,
+          -156.75,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923302,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 10",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737231072
+      },
+      {
+        "area_mm2": 175.92918860102895,
+        "bbox": {
+          "max": [
+            -135.99999999999997,
+            -152.74999999999997,
+            3.0000000000000004
+          ],
+          "min": [
+            -144.0,
+            -160.75000000000003,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -140.0,
+          -156.75,
+          1.4999999999999998
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923307,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 11",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737231078
+      },
+      {
+        "area_mm2": 175.92918860102893,
+        "bbox": {
+          "max": [
+            144.00000000000003,
+            -152.74999999999997,
+            3.0000000000000004
+          ],
+          "min": [
+            136.0,
+            -160.75,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          140.0,
+          -156.75,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923311,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 12",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.7964473723108
+      },
+      {
+        "area_mm2": 175.929188601028,
+        "bbox": {
+          "max": [
+            -155.75,
+            -46.0,
+            3.0
+          ],
+          "min": [
+            -163.75,
+            -54.0,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -159.75,
+          -50.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923222,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 13",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737230961
+      },
+      {
+        "area_mm2": 175.929188601028,
+        "bbox": {
+          "max": [
+            -155.75,
+            54.00000000000001,
+            3.0000000000000004
+          ],
+          "min": [
+            -163.75,
+            46.00000000000001,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -159.75,
+          50.0,
+          1.4999999999999998
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923218,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 14",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737230956
+      },
+      {
+        "area_mm2": 175.92918860102895,
+        "bbox": {
+          "max": [
+            -155.74999999999997,
+            -136.0,
+            3.0000000000000004
+          ],
+          "min": [
+            -163.75000000000003,
+            -144.00000000000003,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -159.75,
+          -140.0,
+          1.4999999999999998
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923311,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 15",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.7964473723108
+      },
+      {
+        "area_mm2": 175.92918860102893,
+        "bbox": {
+          "max": [
+            -155.74999999999997,
+            144.00000000000003,
+            3.0
+          ],
+          "min": [
+            -163.75000000000003,
+            136.0,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -159.75,
+          140.0,
+          1.4999999999999998
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923296,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 16",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.7964473723106
+      },
+      {
+        "area_mm2": 175.929188601028,
+        "bbox": {
+          "max": [
+            163.75,
+            -46.0,
+            3.0000000000000004
+          ],
+          "min": [
+            155.75,
+            -54.0,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          159.75,
+          -50.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.130973355292323,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 17",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.7964473723097
+      },
+      {
+        "area_mm2": 175.929188601028,
+        "bbox": {
+          "max": [
+            163.75,
+            54.00000000000001,
+            3.0
+          ],
+          "min": [
+            155.75,
+            46.00000000000001,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          159.75,
+          50.0,
+          1.5000000000000002
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923225,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 18",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737230964
+      },
+      {
+        "area_mm2": 175.92918860102893,
+        "bbox": {
+          "max": [
+            163.75000000000003,
+            -136.0,
+            3.0000000000000004
+          ],
+          "min": [
+            155.74999999999997,
+            -144.00000000000003,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          159.75,
+          -140.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923307,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 19",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737231078
+      },
+      {
+        "area_mm2": 175.9291886010289,
+        "bbox": {
+          "max": [
+            163.75,
+            144.00000000000003,
+            3.0000000000000004
+          ],
+          "min": [
+            155.74999999999997,
+            135.99999999999997,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          159.75,
+          140.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 1.1309733552923313,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 20",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 150.79644737231084
+      },
+      {
+        "area_mm2": 22929.600000000002,
+        "bbox": {
+          "max": [
+            -84.0,
+            -101.5,
+            31.0
+          ],
+          "min": [
             -153.0,
-            26.0
-          ],
-          "min": [
-            -110.0,
-            -180.0,
-            6.0
+            -151.5,
+            1.0
           ]
         },
         "center_of_mass": [
-          -90.0,
-          -166.0337343404327,
-          15.67858463050508
+          -118.49999999999996,
+          -130.98929507904586,
+          16.000000000000004
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 15,
+        "edges": 24,
         "face_types": {
-          "cylinder": 1,
-          "plane": 6
+          "plane": 11
         },
-        "faces": 7,
+        "faces": 11,
         "kernel": {
-          "edges": 15,
-          "faces": 7,
+          "edges": 24,
+          "faces": 11,
           "shells": 1,
-          "vertices": 10
+          "vertices": 16
         },
-        "mass_g": 26.341822670059038,
+        "mass_g": 23.94569759999999,
         "material": "PETG",
         "measured_by": "smlib",
-        "name": "Leg L",
+        "name": "Basket L",
         "notes": [],
-        "vertices": 10,
-        "volume_mm3": 20741.592653589792
+        "vertices": 16,
+        "volume_mm3": 18854.87999999999
       },
       {
-        "area_mm2": 4625.398163397449,
+        "area_mm2": 22929.6,
         "bbox": {
           "max": [
-            110.0,
-            -153.0,
-            26.0
+            153.0,
+            -101.5,
+            31.0
           ],
           "min": [
-            70.0,
-            -180.0,
-            6.0
+            84.0,
+            -151.5,
+            1.0
           ]
         },
         "center_of_mass": [
-          90.0,
-          -166.0337343404327,
-          15.67858463050508
+          118.50000000000009,
+          -130.98929507904583,
+          15.999999999999996
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 15,
+        "edges": 24,
         "face_types": {
-          "cylinder": 1,
-          "plane": 6
+          "plane": 11
         },
-        "faces": 7,
+        "faces": 11,
         "kernel": {
-          "edges": 15,
-          "faces": 7,
+          "edges": 24,
+          "faces": 11,
           "shells": 1,
-          "vertices": 10
+          "vertices": 16
         },
-        "mass_g": 26.341822670059038,
+        "mass_g": 23.945697600000013,
         "material": "PETG",
         "measured_by": "smlib",
-        "name": "Leg R",
+        "name": "Basket R",
         "notes": [],
-        "vertices": 10,
-        "volume_mm3": 20741.592653589792
+        "vertices": 16,
+        "volume_mm3": 18854.880000000012
       }
     ],
-    "body_count": 15,
+    "body_count": 29,
     "total": {
-      "area_mm2": 518977.59096204105,
-      "edges": 887,
-      "faces": 345,
-      "mass_g": 1029.6152221683537,
+      "area_mm2": 801468.3347269236,
+      "edges": 866,
+      "faces": 392,
+      "mass_g": 1149.0508688342657,
       "open_bodies_skipped": 0,
-      "vertices": 582,
-      "volume_mm3": 819588.9072191762
+      "vertices": 560,
+      "volume_mm3": 1102455.2245574188
     }
-  },
-  {
-    "keys": 1,
-    "name": "Basket out and back",
-    "steps": 40,
-    "study": 160
-  },
-  {
-    "budget_s": 600.0,
-    "clear": true,
-    "collisions": [],
-    "pairs": 1,
-    "samples": 41,
-    "steps": 40,
-    "stopped_at": null,
-    "stopped_by_loop": null,
-    "study": "Basket out and back",
-    "truncated": false
-  },
-  {
-    "groups": [
-      {
-        "fixed": true,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "frame_occurrence": 0,
-        "group": 0,
-        "mass": null,
-        "occurrences": [
-          0
-        ]
-      },
-      {
-        "fixed": true,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "frame_occurrence": 93,
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            1.7544196890838983,
-            -8.114754191843737,
-            67.7669293964214
-          ],
-          "center_of_mass_mm": [
-            1.7544196890838983,
-            -8.114754191843737,
-            67.7669293964214
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              13037.20597048001,
-              222.80773424716776,
-              95.06682302037304
-            ],
-            [
-              222.80773424716776,
-              10615.1378633375,
-              -521.3249897227327
-            ],
-            [
-              95.06682302037304,
-              -521.3249897227327,
-              21263.995737137855
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              13037.20597048001,
-              222.80773424716776,
-              95.06682302037304
-            ],
-            [
-              222.80773424716776,
-              10615.1378633375,
-              -521.3249897227327
-            ],
-            [
-              95.06682302037304,
-              -521.3249897227327,
-              21263.995737137855
-            ]
-          ],
-          "mass_kg": 0.9254496294458534
-        },
-        "occurrences": [
-          93,
-          97,
-          99,
-          102,
-          105,
-          108,
-          111,
-          114,
-          117,
-          120,
-          123,
-          126,
-          129,
-          132,
-          135,
-          141
-        ]
-      },
-      {
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "frame_occurrence": 95,
-        "group": 2,
-        "mass": {
-          "center_of_mass_local_mm": [
-            1.8420288120091032e-14,
-            -140.9003922587841,
-            50.00000000000002
-          ],
-          "center_of_mass_mm": [
-            1.8420288120091032e-14,
-            -140.9003922587841,
-            50.00000000000002
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              48.0433817945518,
-              -1.4983239408412526e-14,
-              -9.895117627980378e-15
-            ],
-            [
-              -1.4983239408412526e-14,
-              351.51503873135715,
-              -3.089477046834006e-14
-            ],
-            [
-              -9.895117627980378e-15,
-              -3.089477046834006e-14,
-              316.4029216771343
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              48.0433817945518,
-              -1.4983239408412526e-14,
-              -9.895117627980378e-15
-            ],
-            [
-              -1.4983239408412526e-14,
-              351.51503873135715,
-              -3.089477046834006e-14
-            ],
-            [
-              -9.895117627980378e-15,
-              -3.089477046834006e-14,
-              316.4029216771343
-            ]
-          ],
-          "mass_kg": 0.10416559272250005
-        },
-        "occurrences": [
-          95,
-          138
-        ]
-      }
-    ],
-    "occurrences": [
-      {
-        "bodies": [],
-        "component": 0,
-        "fixed": true,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 0,
-        "mass": null,
-        "name": "pco_filament_cover",
-        "occurrence": 0,
-        "open_bodies_skipped": 0,
-        "path": []
-      },
-      {
-        "bodies": [],
-        "component": 92,
-        "fixed": true,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": null,
-        "name": "Cover:1",
-        "occurrence": 93,
-        "open_bodies_skipped": 0,
-        "path": [
-          93
-        ]
-      },
-      {
-        "bodies": [],
-        "component": 94,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 2,
-        "mass": null,
-        "name": "Basket assembly:1",
-        "occurrence": 95,
-        "open_bodies_skipped": 0,
-        "path": [
-          95
-        ]
-      },
-      {
-        "bodies": [],
-        "component": 96,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": null,
-        "name": "Test pieces:1",
-        "occurrence": 97,
-        "open_bodies_skipped": 0,
-        "path": [
-          97
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.1559098729226666,
-            "material": "PETG",
-            "name": "Corner TL",
-            "volume_mm3": 122763.67946666661
-          }
-        ],
-        "component": 98,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            -103.57634921751632,
-            102.95789217498394,
-            59.0917864181611
-          ],
-          "center_of_mass_mm": [
-            -103.57634921751632,
-            102.95789217498394,
-            59.0917864181611
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              551.091835729058,
-              -185.12080475381376,
-              8.633412461847849
-            ],
-            [
-              -185.12080475381376,
-              395.72922206868134,
-              23.5791506392627
-            ],
-            [
-              8.633412461847849,
-              23.5791506392627,
-              637.4360427939758
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              551.091835729058,
-              -185.12080475381376,
-              8.633412461847849
-            ],
-            [
-              -185.12080475381376,
-              395.72922206868134,
-              23.5791506392627
-            ],
-            [
-              8.633412461847849,
-              23.5791506392627,
-              637.4360427939758
-            ]
-          ],
-          "mass_kg": 0.1559098729226666
-        },
-        "name": "Corner TL:1",
-        "occurrence": 99,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          99
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.1532417477026665,
-            "material": "PETG",
-            "name": "Corner TR",
-            "volume_mm3": 120662.79346666654
-          }
-        ],
-        "component": 101,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            104.23227229533467,
-            103.42893500014699,
-            59.27534535043748
-          ],
-          "center_of_mass_mm": [
-            104.23227229533467,
-            103.42893500014699,
-            59.27534535043748
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              531.4502614511642,
-              174.65675521170579,
-              -7.55535277995372
-            ],
-            [
-              174.65675521170579,
-              377.98911505625364,
-              24.353324417587412
-            ],
-            [
-              -7.55535277995372,
-              24.353324417587412,
-              604.8529379724499
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              531.4502614511642,
-              174.65675521170579,
-              -7.55535277995372
-            ],
-            [
-              174.65675521170579,
-              377.98911505625364,
-              24.353324417587412
-            ],
-            [
-              -7.55535277995372,
-              24.353324417587412,
-              604.8529379724499
-            ]
-          ],
-          "mass_kg": 0.1532417477026665
-        },
-        "name": "Corner TR:1",
-        "occurrence": 102,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          102
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.13306430765030294,
-            "material": "PETG",
-            "name": "Corner BL",
-            "volume_mm3": 104775.04539393933
-          }
-        ],
-        "component": 104,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            -99.95617765654971,
-            -112.1025261520041,
-            56.203589356246326
-          ],
-          "center_of_mass_mm": [
-            -99.95617765654971,
-            -112.1025261520041,
-            56.203589356246326
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              455.1922349530377,
-              160.02642501874737,
-              -1.7497196789029883
-            ],
-            [
-              160.02642501874737,
-              367.77412426624676,
-              -2.6920165478944362
-            ],
-            [
-              -1.7497196789029883,
-              -2.6920165478944362,
-              536.1152718863102
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              455.1922349530377,
-              160.02642501874737,
-              -1.7497196789029883
-            ],
-            [
-              160.02642501874737,
-              367.77412426624676,
-              -2.6920165478944362
-            ],
-            [
-              -1.7497196789029883,
-              -2.6920165478944362,
-              536.1152718863102
-            ]
-          ],
-          "mass_kg": 0.13306430765030294
-        },
-        "name": "Corner BL:1",
-        "occurrence": 105,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          105
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.13573243287030298,
-            "material": "PETG",
-            "name": "Corner BR",
-            "volume_mm3": 106875.93139393936
-          }
-        ],
-        "component": 107,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            99.2868039052689,
-            -111.3909611098832,
-            56.05312553757463
-          ],
-          "center_of_mass_mm": [
-            99.2868039052689,
-            -111.3909611098832,
-            56.05312553757463
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              476.1259221330641,
-              -170.0329451054651,
-              1.0680215452475068
-            ],
-            [
-              -170.0329451054651,
-              384.54622760922996,
-              -1.967345590046703
-            ],
-            [
-              1.0680215452475068,
-              -1.967345590046703,
-              569.3194121726415
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              476.1259221330641,
-              -170.0329451054651,
-              1.0680215452475068
-            ],
-            [
-              -170.0329451054651,
-              384.54622760922996,
-              -1.967345590046703
-            ],
-            [
-              1.0680215452475068,
-              -1.967345590046703,
-              569.3194121726415
-            ]
-          ],
-          "mass_kg": 0.13573243287030298
-        },
-        "name": "Corner BR:1",
-        "occurrence": 108,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          108
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.19,
-            "mass_kg": 0.27846,
-            "material": "Cast acrylic (PMMA)",
-            "name": "Window",
-            "volume_mm3": 234000.0
-          }
-        ],
-        "component": 110,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            8.71696257436425e-15,
-            0.0,
-            102.10000000000001
-          ],
-          "center_of_mass_mm": [
-            8.71696257436425e-15,
-            0.0,
-            102.10000000000001
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              2088.6588449999995,
-              0.0,
-              2.243740482299818e-16
-            ],
-            [
-              0.0,
-              1568.8668449999996,
-              0.0
-            ],
-            [
-              2.243740482299818e-16,
-              0.0,
-              3657.1079999999993
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              2088.6588449999995,
-              0.0,
-              2.243740482299818e-16
-            ],
-            [
-              0.0,
-              1568.8668449999996,
-              0.0
-            ],
-            [
-              2.243740482299818e-16,
-              0.0,
-              3657.1079999999993
-            ]
-          ],
-          "mass_kg": 0.27846
-        },
-        "name": "Window:1",
-        "occurrence": 111,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          111
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 7.5,
-            "mass_kg": 0.00149625,
-            "material": "NdFeB",
-            "name": "Magnet wall 01",
-            "volume_mm3": 199.5
-          }
-        ],
-        "component": 113,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            -100.0,
-            148.2,
-            0.7499999999999999
-          ],
-          "center_of_mass_mm": [
-            -100.0,
-            148.2,
-            0.7499999999999999
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              0.006390234375000008,
-              0.0,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              0.045292734375000004,
-              0.0
-            ],
-            [
-              1.1074474670635936e-18,
-              0.0,
-              0.051121875000000004
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              0.006390234375000008,
-              0.0,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              0.045292734375000004,
-              0.0
-            ],
-            [
-              1.1074474670635936e-18,
-              0.0,
-              0.051121875000000004
-            ]
-          ],
-          "mass_kg": 0.00149625
-        },
-        "name": "Wall magnet 01:1",
-        "occurrence": 114,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          114
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 7.5,
-            "mass_kg": 0.00149625,
-            "material": "NdFeB",
-            "name": "Magnet wall 02",
-            "volume_mm3": 199.5
-          }
-        ],
-        "component": 116,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            100.0,
-            148.2,
-            0.7499999999999999
-          ],
-          "center_of_mass_mm": [
-            100.0,
-            148.2,
-            0.7499999999999999
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              0.006390234375000008,
-              0.0,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              0.045292734375000004,
-              0.0
-            ],
-            [
-              1.1074474670635936e-18,
-              0.0,
-              0.051121875000000004
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              0.006390234375000008,
-              0.0,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              0.045292734375000004,
-              0.0
-            ],
-            [
-              1.1074474670635936e-18,
-              0.0,
-              0.051121875000000004
-            ]
-          ],
-          "mass_kg": 0.00149625
-        },
-        "name": "Wall magnet 02:1",
-        "occurrence": 117,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          117
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 7.5,
-            "mass_kg": 0.00149625,
-            "material": "NdFeB",
-            "name": "Magnet wall 03",
-            "volume_mm3": 199.5
-          }
-        ],
-        "component": 119,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            128.2,
-            -110.0,
-            0.7499999999999999
-          ],
-          "center_of_mass_mm": [
-            128.2,
-            -110.0,
-            0.7499999999999999
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "mass_kg": 0.00149625
-        },
-        "name": "Wall magnet 03:1",
-        "occurrence": 120,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          120
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 7.5,
-            "mass_kg": 0.00149625,
-            "material": "NdFeB",
-            "name": "Magnet wall 04",
-            "volume_mm3": 199.5
-          }
-        ],
-        "component": 122,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            128.2,
-            110.0,
-            0.7499999999999999
-          ],
-          "center_of_mass_mm": [
-            128.2,
-            110.0,
-            0.7499999999999999
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "mass_kg": 0.00149625
-        },
-        "name": "Wall magnet 04:1",
-        "occurrence": 123,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          123
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 7.5,
-            "mass_kg": 0.00149625,
-            "material": "NdFeB",
-            "name": "Magnet wall 05",
-            "volume_mm3": 199.5
-          }
-        ],
-        "component": 125,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            -128.2,
-            -110.0,
-            0.7499999999999999
-          ],
-          "center_of_mass_mm": [
-            -128.2,
-            -110.0,
-            0.7499999999999999
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "mass_kg": 0.00149625
-        },
-        "name": "Wall magnet 05:1",
-        "occurrence": 126,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          126
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 7.5,
-            "mass_kg": 0.00149625,
-            "material": "NdFeB",
-            "name": "Magnet wall 06",
-            "volume_mm3": 199.5
-          }
-        ],
-        "component": 128,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            -128.2,
-            110.0,
-            0.7499999999999999
-          ],
-          "center_of_mass_mm": [
-            -128.2,
-            110.0,
-            0.7499999999999999
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              0.045292734375000004,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.006390234375000008,
-              1.1074474670635936e-18
-            ],
-            [
-              0.0,
-              1.1074474670635936e-18,
-              0.051121875000000004
-            ]
-          ],
-          "mass_kg": 0.00149625
-        },
-        "name": "Wall magnet 06:1",
-        "occurrence": 129,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          129
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.026341822670059037,
-            "material": "PETG",
-            "name": "Leg L",
-            "volume_mm3": 20741.592653589792
-          }
-        ],
-        "component": 131,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            -89.99999999999999,
-            -166.0337343404327,
-            15.67858463050508
-          ],
-          "center_of_mass_mm": [
-            -89.99999999999999,
-            -166.0337343404327,
-            15.67858463050508
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              2.3606490022838518,
-              -8.670875074959614e-17,
-              5.798795022148948e-17
-            ],
-            [
-              -8.670875074959614e-17,
-              4.354333939297624,
-              -0.09708104925100351
-            ],
-            [
-              5.798795022148948e-17,
-              -0.09708104925100351,
-              5.030801108335304
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              2.3606490022838518,
-              -8.670875074959614e-17,
-              5.798795022148948e-17
-            ],
-            [
-              -8.670875074959614e-17,
-              4.354333939297624,
-              -0.09708104925100351
-            ],
-            [
-              5.798795022148948e-17,
-              -0.09708104925100351,
-              5.030801108335304
-            ]
-          ],
-          "mass_kg": 0.026341822670059037
-        },
-        "name": "Leg left:1",
-        "occurrence": 132,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          132
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.026341822670059037,
-            "material": "PETG",
-            "name": "Leg R",
-            "volume_mm3": 20741.592653589792
-          }
-        ],
-        "component": 134,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            89.99999999999999,
-            -166.0337343404327,
-            15.67858463050508
-          ],
-          "center_of_mass_mm": [
-            89.99999999999999,
-            -166.0337343404327,
-            15.67858463050508
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              2.3606490022838518,
-              -5.478401453190667e-17,
-              3.536386477961028e-17
-            ],
-            [
-              -5.478401453190667e-17,
-              4.354333939297624,
-              -0.09708104925100351
-            ],
-            [
-              3.536386477961028e-17,
-              -0.09708104925100351,
-              5.030801108335304
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              2.3606490022838518,
-              -5.478401453190667e-17,
-              3.536386477961028e-17
-            ],
-            [
-              -5.478401453190667e-17,
-              4.354333939297624,
-              -0.09708104925100351
-            ],
-            [
-              3.536386477961028e-17,
-              -0.09708104925100351,
-              5.030801108335304
-            ]
-          ],
-          "mass_kg": 0.026341822670059037
-        },
-        "name": "Leg right:1",
-        "occurrence": 135,
-        "open_bodies_skipped": 0,
-        "path": [
-          93,
-          135
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.10416559272250005,
-            "material": "PETG",
-            "name": "Basket",
-            "volume_mm3": 82020.15175000003
-          }
-        ],
-        "component": 137,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 2,
-        "mass": {
-          "center_of_mass_local_mm": [
-            1.8420288120091032e-14,
-            -140.9003922587841,
-            50.00000000000002
-          ],
-          "center_of_mass_mm": [
-            1.8420288120091032e-14,
-            -140.9003922587841,
-            50.00000000000002
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              48.0433817945518,
-              -1.4983239408412526e-14,
-              -9.895117627980378e-15
-            ],
-            [
-              -1.4983239408412526e-14,
-              351.51503873135715,
-              -3.089477046834006e-14
-            ],
-            [
-              -9.895117627980378e-15,
-              -3.089477046834006e-14,
-              316.4029216771343
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              48.0433817945518,
-              -1.4983239408412526e-14,
-              -9.895117627980378e-15
-            ],
-            [
-              -1.4983239408412526e-14,
-              351.51503873135715,
-              -3.089477046834006e-14
-            ],
-            [
-              -9.895117627980378e-15,
-              -3.089477046834006e-14,
-              316.4029216771343
-            ]
-          ],
-          "mass_kg": 0.10416559272250005
-        },
-        "name": "Basket:1",
-        "occurrence": 138,
-        "open_bodies_skipped": 0,
-        "path": [
-          95,
-          138
-        ]
-      },
-      {
-        "bodies": [
-          {
-            "closed": true,
-            "density_g_cm3": 1.27,
-            "mass_kg": 0.007380122959796455,
-            "material": "PETG",
-            "name": "Coupon",
-            "volume_mm3": 5811.120440784611
-          }
-        ],
-        "component": 140,
-        "fixed": false,
-        "frame": {
-          "origin": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "x": [
-            1.0,
-            0.0,
-            0.0
-          ],
-          "y": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "z": [
-            0.0,
-            0.0,
-            1.0
-          ]
-        },
-        "group": 1,
-        "mass": {
-          "center_of_mass_local_mm": [
-            220.00000000000003,
-            -145.2,
-            9.21479887313871
-          ],
-          "center_of_mass_mm": [
-            220.00000000000003,
-            -145.2,
-            9.21479887313871
-          ],
-          "inertia_local_kg_mm2": [
-            [
-              0.24911746480154467,
-              3.996002921266674e-18,
-              5.58939076887596e-17
-            ],
-            [
-              3.996002921266674e-18,
-              1.0357358051805896,
-              1.0033043382802606e-16
-            ],
-            [
-              5.58939076887596e-17,
-              1.0033043382802606e-16,
-              0.9018647017711175
-            ]
-          ],
-          "inertia_world_kg_mm2": [
-            [
-              0.24911746480154467,
-              3.996002921266674e-18,
-              5.58939076887596e-17
-            ],
-            [
-              3.996002921266674e-18,
-              1.0357358051805896,
-              1.0033043382802606e-16
-            ],
-            [
-              5.58939076887596e-17,
-              1.0033043382802606e-16,
-              0.9018647017711175
-            ]
-          ],
-          "mass_kg": 0.007380122959796455
-        },
-        "name": "Magnet test coupon:1",
-        "occurrence": 141,
-        "open_bodies_skipped": 0,
-        "path": [
-          97,
-          141
-        ]
-      }
-    ]
   },
   {
     "component": 0,
@@ -2867,24 +1363,36 @@
       {
         "bom_type": "purchased",
         "components": [
+          101,
+          104,
+          107,
+          110,
           113,
           116,
           119,
           122,
           125,
-          128
+          128,
+          131,
+          134,
+          137,
+          140,
+          143,
+          146,
+          149,
+          152,
+          155,
+          158
         ],
-        "count": 6,
-        "definition": "Wall magnet 01; Wall magnet 02; Wall magnet 03; Wall magnet 04; Wall magnet 05; Wall magnet 06",
-        "description": "Block magnet 19 x 7 x 1.5 mm, magnetised through the 1.5 mm side (on hand)",
+        "count": 20,
+        "definition": "Disc 1 (8x3); Disc 2 (8x3); Disc 3 (8x3); Disc 4 (8x3); Disc 5 (8x3); Disc 6 (8x3); Disc 7 (8x3); Disc 8 (8x3); Disc 9 (8x3); Disc 10 (8x3); Disc 11 (8x3); Disc 12 (8x3); Disc 13 (8x3); Disc 14 (8x3); Disc 15 (8x3); Disc 16 (8x3); Disc 17 (8x3); Disc 18 (8x3); Disc 19 (8x3); Disc 20 (8x3)",
+        "description": "Disc magnet 8 mm dia x 3 mm, rated 1.25 kg pull; modelled from the listing",
         "finish": "",
         "item": 1,
-        "mass_g": 1.49625,
+        "mass_g": 1.1309733552923307,
         "material": "NdFeB",
-        "part_number": "19x7x1.5 block",
-        "properties": {
-          "model": "modelled from the owner's dimensions"
-        },
+        "part_number": "8x3 disc",
+        "properties": {},
         "revision": "",
         "static": [
           "material"
@@ -2893,20 +1401,36 @@
       {
         "bom_type": "normal",
         "components": [
-          104
+          167
+        ],
+        "count": 1,
+        "definition": "Disc slide test bar",
+        "description": "Holds 4 discs; hang a weight to measure the real grip",
+        "finish": "",
+        "item": 2,
+        "mass_g": 14.203557903362212,
+        "material": "PETG",
+        "part_number": "PCO-FC-BAR",
+        "properties": {},
+        "revision": "",
+        "static": [
+          "material"
+        ]
+      },
+      {
+        "bom_type": "normal",
+        "components": [
+          92
         ],
         "count": 1,
         "definition": "Corner BL",
-        "description": "Bottom-left corner: basket rail + stop, grooves on both seams",
+        "description": "Frame corner, glued half laps",
         "finish": "",
-        "item": 2,
-        "mass_g": 133.06430765030294,
+        "item": 3,
+        "mass_g": 175.7013559226757,
         "material": "PETG",
         "part_number": "PCO-FC-BL",
-        "properties": {
-          "process": "FDM, front face down, no supports",
-          "stl": "cad/stl/corner_BL_rail_grooves.stl"
-        },
+        "properties": {},
         "revision": "",
         "static": [
           "material"
@@ -2915,42 +1439,17 @@
       {
         "bom_type": "normal",
         "components": [
-          107
+          95
         ],
         "count": 1,
         "definition": "Corner BR",
-        "description": "Bottom-right corner: basket rail + stop, tongues on both seams",
-        "finish": "",
-        "item": 3,
-        "mass_g": 135.732432870303,
-        "material": "PETG",
-        "part_number": "PCO-FC-BR",
-        "properties": {
-          "process": "FDM, front face down, no supports",
-          "stl": "cad/stl/corner_BR_rail_tongues.stl"
-        },
-        "revision": "",
-        "static": [
-          "material"
-        ]
-      },
-      {
-        "bom_type": "normal",
-        "components": [
-          137
-        ],
-        "count": 1,
-        "definition": "Basket",
-        "description": "Desiccant basket 180 x 60 x 32 mm, dovetail slots",
+        "description": "Frame corner, glued half laps",
         "finish": "",
         "item": 4,
-        "mass_g": 104.16559272250005,
+        "mass_g": 186.47705192267554,
         "material": "PETG",
-        "part_number": "PCO-FC-BSK",
-        "properties": {
-          "process": "FDM, underside down, no supports",
-          "stl": "cad/stl/basket.stl"
-        },
+        "part_number": "PCO-FC-BR",
+        "properties": {},
         "revision": "",
         "static": [
           "material"
@@ -2959,43 +1458,18 @@
       {
         "bom_type": "normal",
         "components": [
-          140
-        ],
-        "count": 1,
-        "definition": "Magnet test coupon",
-        "description": "Wall stub with 1 magnet pocket: check the magnet fits flush, before the big parts",
-        "finish": "",
-        "item": 5,
-        "mass_g": 7.380122959796456,
-        "material": "PETG",
-        "part_number": "PCO-FC-CPN",
-        "properties": {
-          "process": "FDM, print 1",
-          "stl": "cad/stl/magnet_coupon.stl"
-        },
-        "revision": "",
-        "static": [
-          "material"
-        ]
-      },
-      {
-        "bom_type": "normal",
-        "components": [
-          131,
-          134
+          161,
+          164
         ],
         "count": 2,
-        "definition": "Leg left; Leg right",
-        "description": "Leg 40 x 20 x 27 mm, front edge R10, glued under the bottom wall",
+        "definition": "Desiccant basket L; Desiccant basket R",
+        "description": "Desiccant basket, glued in after the window, same part both sides",
         "finish": "",
-        "item": 6,
-        "mass_g": 26.341822670059038,
+        "item": 5,
+        "mass_g": 23.94569759999999,
         "material": "PETG",
-        "part_number": "PCO-FC-LEG",
-        "properties": {
-          "process": "FDM, on its end, print 2, no supports",
-          "stl": "cad/stl/leg.stl"
-        },
+        "part_number": "PCO-FC-BSK",
+        "properties": {},
         "revision": "",
         "static": [
           "material"
@@ -3004,20 +1478,17 @@
       {
         "bom_type": "normal",
         "components": [
-          98
+          86
         ],
         "count": 1,
         "definition": "Corner TL",
-        "description": "Top-left corner: finger pull, tongues on both seams",
+        "description": "Frame corner, glued half laps, hand hold",
         "finish": "",
-        "item": 7,
-        "mass_g": 155.9098729226666,
+        "item": 6,
+        "mass_g": 195.73511673749033,
         "material": "PETG",
         "part_number": "PCO-FC-TL",
-        "properties": {
-          "process": "FDM, front face down, no supports",
-          "stl": "cad/stl/corner_TL_grip_tongues.stl"
-        },
+        "properties": {},
         "revision": "",
         "static": [
           "material"
@@ -3026,20 +1497,17 @@
       {
         "bom_type": "normal",
         "components": [
-          101
+          89
         ],
         "count": 1,
         "definition": "Corner TR",
-        "description": "Top-right corner: finger pull, grooves on both seams",
+        "description": "Frame corner, glued half laps, hand hold",
         "finish": "",
-        "item": 8,
-        "mass_g": 153.2417477026665,
+        "item": 7,
+        "mass_g": 184.95942073749043,
         "material": "PETG",
         "part_number": "PCO-FC-TR",
-        "properties": {
-          "process": "FDM, front face down, no supports",
-          "stl": "cad/stl/corner_TR_grip_grooves.stl"
-        },
+        "properties": {},
         "revision": "",
         "static": [
           "material"
@@ -3048,20 +1516,17 @@
       {
         "bom_type": "purchased",
         "components": [
-          110
+          98
         ],
         "count": 1,
-        "definition": "Window",
-        "description": "Cast acrylic sheet 260 x 300 x 3 mm, clear, cut to size",
+        "definition": "Window sheet",
+        "description": "3 mm clear cast acrylic, 303 x 297 mm, cut from A3",
         "finish": "",
-        "item": 9,
-        "mass_g": 278.46,
-        "material": "cast acrylic",
+        "item": 8,
+        "mass_g": 321.26787,
+        "material": "Cast acrylic (PMMA)",
         "part_number": "PCO-FC-WIN",
-        "properties": {
-          "source": "any plastics cutter (cut-to-size)",
-          "tolerance": "+/-1 mm cut, 2.7-3.3 thick OK"
-        },
+        "properties": {},
         "revision": "",
         "static": [
           "material"
@@ -3070,7 +1535,7 @@
     ],
     "show_purchased_contents": false,
     "show_suppressed_parts": false,
-    "total_mass_g": 1029.6152221683537,
-    "total_occurrences": 15
+    "total_mass_g": 1148.8552355295406,
+    "total_occurrences": 28
   }
 ]
