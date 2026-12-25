@@ -1,11 +1,11 @@
 [
  {
   "file": "basket.stl",
-  "facets": 766,
-  "volume_mm3": 18854.9,
-  "petg_g": 23.9,
+  "facets": 760,
+  "volume_mm3": 17893.7,
+  "petg_g": 22.7,
   "size_mm": [
-   69.0,
+   64.5,
    30.0,
    50.0
   ],
@@ -19,84 +19,84 @@
  },
  {
   "file": "corner_BL.stl",
-  "facets": 16466,
-  "volume_mm3": 138346.1,
-  "petg_g": 175.7,
+  "facets": 21280,
+  "volume_mm3": 179875.9,
+  "petg_g": 228.4,
   "size_mm": [
    165.0,
-   162.0,
+   166.0,
    40.0
   ],
   "z_min": 0.0,
   "watertight": true,
   "fits_bed": true,
-  "overhang_mm2": 0.0,
-  "overhang_allowed_mm2": 0.0,
-  "overhang_note": "",
+  "overhang_mm2": 107.5,
+  "overhang_allowed_mm2": 119.3,
+  "overhang_note": "tops of the round screw and insert holes",
   "ok": true
  },
  {
   "file": "corner_BR.stl",
-  "facets": 15930,
-  "volume_mm3": 146830.9,
-  "petg_g": 186.5,
+  "facets": 18788,
+  "volume_mm3": 191845.9,
+  "petg_g": 243.6,
   "size_mm": [
-   175.0,
-   172.0,
+   185.0,
+   166.0,
    40.0
   ],
   "z_min": 0.0,
   "watertight": true,
   "fits_bed": true,
-  "overhang_mm2": 0.0,
-  "overhang_allowed_mm2": 0.0,
-  "overhang_note": "",
+  "overhang_mm2": 89.86,
+  "overhang_allowed_mm2": 100.1,
+  "overhang_note": "tops of the round screw and insert holes",
   "ok": true
  },
  {
   "file": "corner_TL.stl",
-  "facets": 16674,
-  "volume_mm3": 154120.9,
-  "petg_g": 195.7,
+  "facets": 16754,
+  "volume_mm3": 211104.9,
+  "petg_g": 268.1,
   "size_mm": [
-   184.0,
-   172.0,
+   194.0,
+   186.0,
    40.0
   ],
   "z_min": 0.0,
   "watertight": true,
   "fits_bed": true,
-  "overhang_mm2": 0.0,
-  "overhang_allowed_mm2": 0.0,
-  "overhang_note": "",
+  "overhang_mm2": 72.23,
+  "overhang_allowed_mm2": 80.9,
+  "overhang_note": "tops of the round screw and insert holes",
   "ok": true
  },
  {
   "file": "corner_TR.stl",
-  "facets": 16410,
-  "volume_mm3": 145635.9,
-  "petg_g": 185.0,
+  "facets": 19056,
+  "volume_mm3": 199135.5,
+  "petg_g": 252.9,
   "size_mm": [
    174.0,
-   162.0,
+   186.0,
    40.0
   ],
   "z_min": 0.0,
   "watertight": true,
   "fits_bed": true,
-  "overhang_mm2": 0.0,
-  "overhang_allowed_mm2": 0.0,
-  "overhang_note": "",
+  "overhang_mm2": 89.86,
+  "overhang_allowed_mm2": 100.1,
+  "overhang_note": "tops of the round screw and insert holes",
   "ok": true
  },
  {
   "file": "disc_test_bar.stl",
-  "facets": 4640,
-  "volume_mm3": 11185.9,
-  "petg_g": 14.2,
+  "facets": 4092,
+  "volume_mm3": 15014.5,
+  "petg_g": 19.1,
   "size_mm": [
    64.0,
-   10.5,
+   14.6,
    18.0
   ],
   "z_min": 0.0,
@@ -105,6 +105,42 @@
   "overhang_mm2": 0.0,
   "overhang_allowed_mm2": 0.0,
   "overhang_note": "",
+  "ok": true
+ },
+ {
+  "file": "joint_test_A.stl",
+  "facets": 3058,
+  "volume_mm3": 10380.3,
+  "petg_g": 13.2,
+  "size_mm": [
+   28.0,
+   14.6,
+   40.0
+  ],
+  "z_min": 0.0,
+  "watertight": true,
+  "fits_bed": true,
+  "overhang_mm2": 36.86,
+  "overhang_allowed_mm2": 40.4,
+  "overhang_note": "tops of the round screw and insert holes",
+  "ok": true
+ },
+ {
+  "file": "joint_test_B.stl",
+  "facets": 4936,
+  "volume_mm3": 10090.8,
+  "petg_g": 12.8,
+  "size_mm": [
+   28.0,
+   14.6,
+   40.0
+  ],
+  "z_min": 0.0,
+  "watertight": true,
+  "fits_bed": true,
+  "overhang_mm2": 53.76,
+  "overhang_allowed_mm2": 59.6,
+  "overhang_note": "tops of the round screw and insert holes",
   "ok": true
  }
 ]

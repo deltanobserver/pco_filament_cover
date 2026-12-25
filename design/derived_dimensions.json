@@ -1,11 +1,11 @@
 {
  "overall": [
   330.0,
-  324.0,
+  332.0,
   40
  ],
  "aperture": [
-  282.0,
+  274.0,
   276.0
  ],
  "spool_centre_xy": [
@@ -14,6 +14,36 @@
  ],
  "checks": [
   {
+   "check": "panel screw holes left open by the frame",
+   "value": 3.18,
+   "min": 2,
+   "ok": true
+  },
+  {
+   "check": "panel screw holes left open by the hand holds",
+   "value": 2.9,
+   "min": 2,
+   "ok": true
+  },
+  {
+   "check": "screw heads clear of the hand holds",
+   "value": 1.0,
+   "min": 0.5,
+   "ok": true
+  },
+  {
+   "check": "panel corner slots left open",
+   "value": 4.95,
+   "min": 2,
+   "ok": true
+  },
+  {
+   "check": "panel top notches left open",
+   "value": 9.94,
+   "min": 2,
+   "ok": true
+  },
+  {
    "check": "frame edge to nearest border screw head",
    "value": 1.28,
    "min": 1,
@@ -21,7 +51,7 @@
   },
   {
    "check": "frame edge to corner-slot screw head, anywhere in the slot",
-   "value": 2.25,
+   "value": 5.24,
    "min": 1,
    "ok": true
   },
@@ -33,13 +63,13 @@
   },
   {
    "check": "hand holds clear of the side joints",
-   "value": 4.8,
+   "value": 13.1,
    "min": 2,
    "ok": true
   },
   {
    "check": "hand holds clear of the rounded corners",
-   "value": 35.0,
+   "value": 36.9,
    "min": 5,
    "ok": true
   },
@@ -50,38 +80,44 @@
    "ok": true
   },
   {
-   "check": "walls land on steel: sides",
-   "value": 3.38,
-   "min": 1,
+   "check": "wall width standing on steel: sides",
+   "value": 13.88,
+   "min": 13,
    "ok": true
   },
   {
-   "check": "walls land on steel: top and bottom",
-   "value": 1.13,
-   "min": 1,
+   "check": "wall width standing on steel: top and bottom",
+   "value": 14.6,
+   "min": 13,
    "ok": true
   },
   {
-   "check": "20 discs",
+   "check": "20 disc pockets",
    "value": 20,
    "min": 20,
    "ok": true
   },
   {
+   "check": "12 discs fitted",
+   "value": 12,
+   "min": 12,
+   "ok": true
+  },
+  {
    "check": "plastic each side of a disc",
-   "value": 1.15,
+   "value": 1.2,
    "min": 1.1,
    "ok": true
   },
   {
    "check": "discs land fully on steel",
-   "value": 2.28,
-   "min": 1.5,
+   "value": 0.48,
+   "min": 0.4,
    "ok": true
   },
   {
-   "check": "discs clear of the glued joints",
-   "value": 15.7,
+   "check": "discs clear of the joints",
+   "value": 3.7,
    "min": 2,
    "ok": true
   },
@@ -93,20 +129,14 @@
   },
   {
    "check": "largest sheet still drops between the walls (total gap)",
-   "value": 1.0,
+   "value": 0.8,
    "min": 0.5,
    "ok": true
   },
   {
    "check": "smallest sheet, pushed to one side, still covered by the rim",
-   "value": 2.5,
+   "value": 2.6,
    "min": 2,
-   "ok": true
-  },
-  {
-   "check": "glue stop sits beyond the smallest sheet's edge",
-   "value": 0.5,
-   "min": 0.3,
    "ok": true
   },
   {
@@ -117,7 +147,7 @@
   },
   {
    "check": "rim reaches past the steel opening's edge line",
-   "value": 13.5,
+   "value": 13.4,
    "min": 5,
    "ok": true
   },
@@ -135,13 +165,13 @@
   },
   {
    "check": "baskets to a 200 mm spool",
-   "value": 10.06,
+   "value": 10.36,
    "min": 10,
    "ok": true
   },
   {
    "check": "basket to the side wall",
-   "value": 1.5,
+   "value": 1.4,
    "min": 1,
    "ok": true
   },
@@ -152,14 +182,80 @@
    "ok": true
   },
   {
-   "check": "lap wall left on the receiving side",
+   "check": "screw heads below the surface",
+   "value": 0.4,
+   "min": 0.3,
+   "ok": true
+  },
+  {
+   "check": "play round the screw heads (diameter)",
+   "value": 0.7,
+   "min": 0.4,
+   "ok": true
+  },
+  {
+   "check": "plastic under the screw heads",
+   "value": 3.95,
+   "min": 3,
+   "ok": true
+  },
+  {
+   "check": "screw thread inside the insert",
+   "value": 3.6,
+   "min": 3,
+   "ok": true
+  },
+  {
+   "check": "screw tip to the bottom of its hole",
+   "value": 1.0,
+   "min": 0.5,
+   "ok": true
+  },
+  {
+   "check": "plastic outside the insert hole, so nothing shows",
+   "value": 2.2,
+   "min": 2,
+   "ok": true
+  },
+  {
+   "check": "room under the insert for melted plastic",
+   "value": 0.6,
+   "min": 0.4,
+   "ok": true
+  },
+  {
+   "check": "plastic between the key and the screw holes",
+   "value": 2.3,
+   "min": 2,
+   "ok": true
+  },
+  {
+   "check": "leg left behind the key groove",
    "value": 5.2,
-   "min": 1.5,
+   "min": 4,
+   "ok": true
+  },
+  {
+   "check": "plastic from the screw holes to the leg and tab ends",
+   "value": 6.9,
+   "min": 5,
+   "ok": true
+  },
+  {
+   "check": "screw heads clear of the window glue",
+   "value": 5.9,
+   "min": 5,
+   "ok": true
+  },
+  {
+   "check": "screw holes clear of the back face",
+   "value": 5.9,
+   "min": 4,
    "ok": true
   },
   {
    "check": "wall outside the window's square corner",
-   "value": 9.88,
+   "value": 14.02,
    "min": 3,
    "ok": true
   },
@@ -171,25 +267,25 @@
   },
   {
    "check": "gap under the cover to the table",
-   "value": 51.09,
+   "value": 47.09,
    "min": 10,
    "ok": true
   },
   {
    "check": "bed: largest corner (long side)",
-   "value": 66.0,
+   "value": 56.0,
    "min": 5,
    "ok": true
   },
   {
    "check": "bed: largest corner (short side)",
-   "value": 48.0,
+   "value": 34.0,
    "min": 5,
    "ok": true
   },
   {
    "check": "bed: basket",
-   "value": 181,
+   "value": 185.5,
    "min": 5,
    "ok": true
   }

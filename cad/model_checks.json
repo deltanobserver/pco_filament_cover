@@ -5,29 +5,29 @@
     "errors": [],
     "fixed": [
       0,
-      83
+      169
     ],
     "floating": [],
     "joints": [],
     "links": [],
     "omitted": {
       "by_type": {
-        "rigid": 31
+        "rigid": 41
       },
-      "dof": 33,
-      "joints": 31
+      "dof": 43,
+      "joints": 41
     },
     "origins": [],
     "summary": {
       "by_type": {
-        "rigid": 31
+        "rigid": 41
       },
-      "joints": 31,
+      "joints": 41,
       "rigid_groups": [
         {
-          "component": 82,
-          "joints": 27,
-          "members": 28,
+          "component": 168,
+          "joints": 35,
+          "members": 36,
           "name": "Cover"
         }
       ],
@@ -59,86 +59,96 @@
       },
       {
         "body": "Basket L",
-        "face": "F71:-y",
+        "face": "F141:-y",
         "status": "set"
       },
       {
         "body": "Disc test bar",
-        "face": "F75:+z",
+        "face": "F145:+z",
+        "status": "set"
+      },
+      {
+        "body": "Joint test A",
+        "face": "F152:+z",
+        "status": "set"
+      },
+      {
+        "body": "Joint test B",
+        "face": "F153:+z",
         "status": "set"
       }
     ]
   },
   {
-    "boolean_ms": 2630.844,
+    "boolean_ms": 2781.285,
     "budget_exceeded": false,
     "budget_s": 600.0,
-    "checked": 29,
+    "checked": 39,
     "count": 0,
     "interferences": [],
-    "ms": 50359.636,
+    "ms": 30353.566,
     "pairs_below_threshold": 0,
-    "pairs_candidate": 56,
-    "pairs_cleared": 2,
+    "pairs_candidate": 81,
+    "pairs_cleared": 18,
     "pairs_excluded": 0,
-    "pairs_intersected": 54,
+    "pairs_intersected": 63,
     "pairs_not_checked": 0,
     "skipped_pairs": 0,
     "slowest": [
       {
         "a": "Prusa right side panel",
         "b": "Corner TR",
-        "boolean_ms": 226.046,
-        "ms": 226.057,
+        "boolean_ms": 328.173,
+        "ms": 328.484,
         "tessellate_ms": 0.0
       },
       {
         "a": "Prusa right side panel",
         "b": "Corner TL",
-        "boolean_ms": 207.03,
-        "ms": 207.052,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Prusa right side panel",
-        "b": "Disc 3",
-        "boolean_ms": 119.15,
-        "ms": 119.174,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Prusa right side panel",
-        "b": "Disc 2",
-        "boolean_ms": 115.423,
-        "ms": 115.431,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Prusa right side panel",
-        "b": "Disc 4",
-        "boolean_ms": 108.003,
-        "ms": 108.013,
+        "boolean_ms": 299.009,
+        "ms": 299.404,
         "tessellate_ms": 0.0
       },
       {
         "a": "Prusa right side panel",
         "b": "Corner BL",
-        "boolean_ms": 102.072,
-        "ms": 102.079,
-        "tessellate_ms": 0.0
-      },
-      {
-        "a": "Corner BL",
-        "b": "Corner BR",
-        "boolean_ms": 94.255,
-        "ms": 94.271,
+        "boolean_ms": 139.013,
+        "ms": 139.281,
         "tessellate_ms": 0.0
       },
       {
         "a": "Corner TL",
         "b": "Corner TR",
-        "boolean_ms": 92.517,
-        "ms": 92.528,
+        "boolean_ms": 137.428,
+        "ms": 137.804,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Corner BR",
+        "boolean_ms": 123.11,
+        "ms": 123.415,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Corner BL",
+        "b": "Corner BR",
+        "boolean_ms": 105.646,
+        "ms": 105.749,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Disc 9",
+        "boolean_ms": 62.892,
+        "ms": 62.899,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Prusa right side panel",
+        "b": "Disc 5",
+        "boolean_ms": 56.47,
+        "ms": 56.477,
         "tessellate_ms": 0.0
       }
     ],
@@ -192,23 +202,23 @@
         "volume_mm3": 195633.3047251743
       },
       {
-        "area_mm2": 4504.326534685853,
+        "area_mm2": 5413.725388784121,
         "bbox": {
           "max": [
             262.0,
-            -89.5,
+            -85.4,
             18.0
           ],
           "min": [
             198.0,
             -100.0,
-            -4.440892098500726e-16
+            -4.440892098500655e-16
           ]
         },
         "center_of_mass": [
           230.0,
-          -94.75,
-          9.413214723021067
+          -92.7,
+          9.695538812464426
         ],
         "closed": true,
         "density_g_cm3": 1.27,
@@ -224,194 +234,276 @@
           "shells": 1,
           "vertices": 24
         },
-        "mass_g": 14.203557903362212,
+        "mass_g": 19.06518486074406,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Disc test bar",
         "notes": [],
         "vertices": 24,
-        "volume_mm3": 11183.903860915128
+        "volume_mm3": 15011.956583263041
       },
       {
-        "area_mm2": 44098.04188502667,
+        "area_mm2": 4109.763621177849,
         "bbox": {
           "max": [
-            10.0,
-            162.0,
+            235.0,
+            100.00000000000001,
+            40.0
+          ],
+          "min": [
+            207.0,
+            85.4,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          218.69828753772808,
+          94.70364641076402,
+          20.01520292959978
+        ],
+        "closed": true,
+        "density_g_cm3": 1.27,
+        "edges": 42,
+        "face_types": {
+          "cylinder": 4,
+          "plane": 16
+        },
+        "faces": 20,
+        "kernel": {
+          "edges": 42,
+          "faces": 20,
+          "shells": 1,
+          "vertices": 28
+        },
+        "mass_g": 13.181839142506947,
+        "material": "PETG",
+        "measured_by": "smlib",
+        "name": "Joint test A",
+        "notes": [],
+        "vertices": 28,
+        "volume_mm3": 10379.40089961177
+      },
+      {
+        "area_mm2": 4148.357792506999,
+        "bbox": {
+          "max": [
+            243.0,
+            100.0,
+            40.0
+          ],
+          "min": [
+            215.0,
+            85.4,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          231.42331898697987,
+          90.70347882292751,
+          20.12020628879198
+        ],
+        "closed": true,
+        "density_g_cm3": 1.27,
+        "edges": 42,
+        "face_types": {
+          "cylinder": 4,
+          "plane": 14
+        },
+        "faces": 18,
+        "kernel": {
+          "edges": 42,
+          "faces": 18,
+          "shells": 1,
+          "vertices": 28
+        },
+        "mass_g": 12.813941226776855,
+        "material": "PETG",
+        "measured_by": "smlib",
+        "name": "Joint test B",
+        "notes": [],
+        "vertices": 28,
+        "volume_mm3": 10089.717501399098
+      },
+      {
+        "area_mm2": 49024.87252638397,
+        "bbox": {
+          "max": [
+            20.0,
+            166.0,
             40.0
           ],
           "min": [
             -174.0,
-            -10.0,
-            -4.440892098500644e-16
+            -20.0,
+            -4.440892098500637e-16
           ]
         },
         "center_of_mass": [
-          -119.71725895585101,
-          113.28981433753509,
-          21.546038142772506
+          -116.93479929528213,
+          113.5920439568377,
+          21.202273382467723
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 96,
+        "edges": 126,
         "face_types": {
-          "cylinder": 8,
-          "plane": 32
+          "cylinder": 16,
+          "plane": 42
         },
-        "faces": 40,
+        "faces": 58,
         "kernel": {
-          "edges": 96,
-          "faces": 40,
+          "edges": 126,
+          "faces": 58,
           "shells": 1,
-          "vertices": 64
+          "vertices": 84
         },
-        "mass_g": 195.73511673749033,
+        "mass_g": 268.10358426401024,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner TL",
         "notes": [],
-        "vertices": 64,
-        "volume_mm3": 154122.1391633782
+        "vertices": 84,
+        "volume_mm3": 211105.1844598506
       },
       {
-        "area_mm2": 42073.80188502664,
+        "area_mm2": 46879.46669771312,
         "bbox": {
           "max": [
             174.0,
-            162.0,
+            166.0,
             40.0
           ],
           "min": [
-            0.0,
-            0.0,
-            -4.440892098500644e-16
+            -2.842170943040401e-14,
+            -20.0,
+            -4.440892098500637e-16
           ]
         },
         "center_of_mass": [
-          121.95769482664478,
-          115.24317834655463,
-          21.636109991854287
+          123.93267348837671,
+          110.67509075913568,
+          21.279838065101046
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 96,
+        "edges": 126,
         "face_types": {
-          "cylinder": 8,
-          "plane": 32
+          "cylinder": 16,
+          "plane": 40
         },
-        "faces": 40,
+        "faces": 56,
         "kernel": {
-          "edges": 96,
-          "faces": 40,
+          "edges": 126,
+          "faces": 56,
           "shells": 1,
-          "vertices": 64
+          "vertices": 84
         },
-        "mass_g": 184.95942073749043,
+        "mass_g": 252.90208634827982,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner TR",
         "notes": [],
-        "vertices": 64,
-        "volume_mm3": 145637.3391633783
+        "vertices": 84,
+        "volume_mm3": 199135.50106163765
       },
       {
-        "area_mm2": 40828.258196446084,
+        "area_mm2": 43488.51718046171,
         "bbox": {
           "max": [
             0.0,
-            0.0,
+            2.842170943040401e-14,
             40.0
           ],
           "min": [
             -165.0,
-            -162.0,
+            -166.0,
             -4.440892098500627e-16
           ]
         },
         "center_of_mass": [
-          -119.499816657566,
-          -117.89059446461442,
-          21.68493626789102
+          -119.6476698720093,
+          -119.93375800503367,
+          21.393984167709583
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 81,
+        "edges": 111,
         "face_types": {
-          "cylinder": 8,
-          "plane": 26
+          "cylinder": 16,
+          "plane": 32
         },
-        "faces": 34,
+        "faces": 48,
         "kernel": {
-          "edges": 81,
-          "faces": 34,
+          "edges": 111,
+          "faces": 48,
           "shells": 1,
-          "vertices": 54
+          "vertices": 74
         },
-        "mass_g": 175.7013559226757,
+        "mass_g": 228.44252361773536,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner BL",
         "notes": [],
-        "vertices": 54,
-        "volume_mm3": 138347.52434856354
+        "vertices": 74,
+        "volume_mm3": 179876.00284861051
       },
       {
-        "area_mm2": 42852.49819644608,
+        "area_mm2": 45633.92300913257,
         "bbox": {
           "max": [
             165.0,
-            10.0,
+            2.842170943040401e-14,
             40.0
           ],
           "min": [
-            -10.0,
-            -162.0,
+            -20.0,
+            -166.0,
             -4.440892098500627e-16
           ]
         },
         "center_of_mass": [
-          117.29017946891867,
-          -115.6872687504117,
-          21.587571145400258
+          112.21462608765609,
+          -122.565876751708,
+          21.30151089040369
         ],
         "closed": true,
         "density_g_cm3": 1.27,
-        "edges": 81,
+        "edges": 111,
         "face_types": {
-          "cylinder": 8,
-          "plane": 26
+          "cylinder": 16,
+          "plane": 34
         },
-        "faces": 34,
+        "faces": 50,
         "kernel": {
-          "edges": 81,
-          "faces": 34,
+          "edges": 111,
+          "faces": 50,
           "shells": 1,
-          "vertices": 54
+          "vertices": 74
         },
-        "mass_g": 186.47705192267554,
+        "mass_g": 243.64402153346524,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Corner BR",
         "notes": [],
-        "vertices": 54,
-        "volume_mm3": 146832.32434856342
+        "vertices": 74,
+        "volume_mm3": 191845.68624682302
       },
       {
-        "area_mm2": 183582.0,
+        "area_mm2": 178782.0,
         "bbox": {
           "max": [
-            151.5,
+            147.5,
             148.5,
             37.0
           ],
           "min": [
-            -151.5,
+            -147.5,
             -148.5,
             34.0
           ]
         },
         "center_of_mass": [
-          -2.3684757858670005e-15,
+          2.3684757858670005e-15,
           4.736951571734001e-15,
           35.5
         ],
@@ -428,31 +520,31 @@
           "shells": 1,
           "vertices": 8
         },
-        "mass_g": 321.26787,
+        "mass_g": 312.78555,
         "material": "Cast acrylic (PMMA)",
         "measured_by": "smlib",
         "name": "Window",
         "notes": [],
         "vertices": 8,
-        "volume_mm3": 269973.0
+        "volume_mm3": 262845.0
       },
       {
-        "area_mm2": 175.92918860102893,
+        "area_mm2": 339.2920065876979,
         "bbox": {
           "max": [
-            -25.999999999999993,
-            160.75,
+            -23.999999999999993,
+            164.70000000000002,
             3.0000000000000004
           ],
           "min": [
-            -34.00000000000001,
-            152.74999999999997,
+            -36.00000000000001,
+            152.69999999999996,
             0.0
           ]
         },
         "center_of_mass": [
           -30.0,
-          156.75,
+          158.7,
           1.5
         ],
         "closed": true,
@@ -469,32 +561,32 @@
           "shells": 1,
           "vertices": 2
         },
-        "mass_g": 1.1309733552923307,
+        "mass_g": 2.544690049407733,
         "material": "NdFeB",
         "measured_by": "smlib",
         "name": "Disc 1",
         "notes": [],
         "vertices": 2,
-        "volume_mm3": 150.79644737231078
+        "volume_mm3": 339.29200658769776
       },
       {
-        "area_mm2": 175.92918860102893,
+        "area_mm2": 339.29200658769787,
         "bbox": {
           "max": [
-            34.000000000000014,
-            160.75000000000003,
-            3.000000000000001
+            36.0,
+            164.70000000000002,
+            3.0000000000000004
           ],
           "min": [
-            25.999999999999993,
-            152.74999999999997,
+            23.999999999999993,
+            152.69999999999996,
             0.0
           ]
         },
         "center_of_mass": [
           30.0,
-          156.75,
-          1.5
+          158.7,
+          1.5000000000000002
         ],
         "closed": true,
         "density_g_cm3": 7.5,
@@ -510,32 +602,32 @@
           "shells": 1,
           "vertices": 2
         },
-        "mass_g": 1.1309733552923305,
+        "mass_g": 2.544690049407735,
         "material": "NdFeB",
         "measured_by": "smlib",
         "name": "Disc 2",
         "notes": [],
         "vertices": 2,
-        "volume_mm3": 150.79644737231075
+        "volume_mm3": 339.292006587698
       },
       {
-        "area_mm2": 175.9291886010289,
+        "area_mm2": 339.29200658769787,
         "bbox": {
           "max": [
-            -71.0,
-            160.75000000000003,
-            3.000000000000001
+            -134.0,
+            164.7,
+            3.0000000000000004
           ],
           "min": [
-            -79.00000000000001,
-            152.74999999999997,
+            -146.00000000000003,
+            152.69999999999996,
             0.0
           ]
         },
         "center_of_mass": [
-          -75.0,
-          156.75,
-          1.5
+          -140.0,
+          158.7,
+          1.4999999999999998
         ],
         "closed": true,
         "density_g_cm3": 7.5,
@@ -551,32 +643,32 @@
           "shells": 1,
           "vertices": 2
         },
-        "mass_g": 1.13097335529233,
+        "mass_g": 2.5446900494077336,
         "material": "NdFeB",
         "measured_by": "smlib",
         "name": "Disc 3",
         "notes": [],
         "vertices": 2,
-        "volume_mm3": 150.79644737231067
+        "volume_mm3": 339.2920065876978
       },
       {
-        "area_mm2": 175.92918860102887,
+        "area_mm2": 339.29200658769787,
         "bbox": {
           "max": [
-            79.00000000000001,
-            160.75000000000003,
+            146.00000000000003,
+            164.70000000000002,
             3.0000000000000004
           ],
           "min": [
-            70.99999999999999,
-            152.74999999999997,
+            134.0,
+            152.69999999999996,
             0.0
           ]
         },
         "center_of_mass": [
-          75.0,
-          156.75,
-          1.5
+          140.0,
+          158.7,
+          1.5000000000000002
         ],
         "closed": true,
         "density_g_cm3": 7.5,
@@ -592,564 +684,31 @@
           "shells": 1,
           "vertices": 2
         },
-        "mass_g": 1.1309733552923296,
+        "mass_g": 2.5446900494077322,
         "material": "NdFeB",
         "measured_by": "smlib",
         "name": "Disc 4",
         "notes": [],
         "vertices": 2,
-        "volume_mm3": 150.7964473723106
+        "volume_mm3": 339.29200658769764
       },
       {
-        "area_mm2": 175.92918860102895,
+        "area_mm2": 339.29200658769787,
         "bbox": {
           "max": [
-            -135.99999999999997,
-            160.75000000000003,
+            -24.0,
+            -152.69999999999996,
             3.0000000000000004
           ],
           "min": [
-            -144.0,
-            152.74999999999997,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -140.0,
-          156.75,
-          1.5000000000000002
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923302,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 5",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.79644737231072
-      },
-      {
-        "area_mm2": 175.92918860102895,
-        "bbox": {
-          "max": [
-            144.00000000000003,
-            160.75000000000003,
-            3.0
-          ],
-          "min": [
-            136.0,
-            152.75,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          140.0,
-          156.75,
-          1.4999999999999998
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923296,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 6",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.7964473723106
-      },
-      {
-        "area_mm2": 175.9291886010289,
-        "bbox": {
-          "max": [
-            -25.999999999999993,
-            -152.74999999999997,
-            3.0000000000000004
-          ],
-          "min": [
-            -34.00000000000001,
-            -160.75000000000003,
+            -36.0,
+            -164.70000000000002,
             0.0
           ]
         },
         "center_of_mass": [
           -30.0,
-          -156.75,
-          1.4999999999999998
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923307,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 7",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.79644737231078
-      },
-      {
-        "area_mm2": 175.9291886010289,
-        "bbox": {
-          "max": [
-            34.00000000000001,
-            -152.74999999999997,
-            3.0000000000000004
-          ],
-          "min": [
-            25.999999999999993,
-            -160.75000000000003,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          30.0,
-          -156.75,
-          1.4999999999999998
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923302,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 8",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.7964473723107
-      },
-      {
-        "area_mm2": 175.9291886010289,
-        "bbox": {
-          "max": [
-            -70.99999999999999,
-            -152.74999999999997,
-            3.0000000000000004
-          ],
-          "min": [
-            -79.00000000000001,
-            -160.75,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -75.0,
-          -156.75,
-          1.5
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923287,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 9",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.7964473723105
-      },
-      {
-        "area_mm2": 175.9291886010289,
-        "bbox": {
-          "max": [
-            79.00000000000001,
-            -152.74999999999997,
-            3.0000000000000004
-          ],
-          "min": [
-            70.99999999999999,
-            -160.75,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          75.0,
-          -156.75,
-          1.5
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923302,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 10",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.79644737231072
-      },
-      {
-        "area_mm2": 175.92918860102895,
-        "bbox": {
-          "max": [
-            -135.99999999999997,
-            -152.74999999999997,
-            3.0000000000000004
-          ],
-          "min": [
-            -144.0,
-            -160.75000000000003,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -140.0,
-          -156.75,
-          1.4999999999999998
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923307,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 11",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.79644737231078
-      },
-      {
-        "area_mm2": 175.92918860102893,
-        "bbox": {
-          "max": [
-            144.00000000000003,
-            -152.74999999999997,
-            3.0000000000000004
-          ],
-          "min": [
-            136.0,
-            -160.75,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          140.0,
-          -156.75,
-          1.5
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923311,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 12",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.7964473723108
-      },
-      {
-        "area_mm2": 175.929188601028,
-        "bbox": {
-          "max": [
-            -155.75,
-            -46.0,
-            3.0
-          ],
-          "min": [
-            -163.75,
-            -54.0,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -159.75,
-          -50.0,
-          1.5
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923222,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 13",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.79644737230961
-      },
-      {
-        "area_mm2": 175.929188601028,
-        "bbox": {
-          "max": [
-            -155.75,
-            54.00000000000001,
-            3.0000000000000004
-          ],
-          "min": [
-            -163.75,
-            46.00000000000001,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -159.75,
-          50.0,
-          1.4999999999999998
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923218,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 14",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.79644737230956
-      },
-      {
-        "area_mm2": 175.92918860102895,
-        "bbox": {
-          "max": [
-            -155.74999999999997,
-            -136.0,
-            3.0000000000000004
-          ],
-          "min": [
-            -163.75000000000003,
-            -144.00000000000003,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -159.75,
-          -140.0,
-          1.4999999999999998
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923311,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 15",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.7964473723108
-      },
-      {
-        "area_mm2": 175.92918860102893,
-        "bbox": {
-          "max": [
-            -155.74999999999997,
-            144.00000000000003,
-            3.0
-          ],
-          "min": [
-            -163.75000000000003,
-            136.0,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          -159.75,
-          140.0,
-          1.4999999999999998
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.1309733552923296,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 16",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.7964473723106
-      },
-      {
-        "area_mm2": 175.929188601028,
-        "bbox": {
-          "max": [
-            163.75,
-            -46.0,
-            3.0000000000000004
-          ],
-          "min": [
-            155.75,
-            -54.0,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          159.75,
-          -50.0,
-          1.5
-        ],
-        "closed": true,
-        "density_g_cm3": 7.5,
-        "edges": 3,
-        "face_types": {
-          "cylinder": 1,
-          "plane": 2
-        },
-        "faces": 3,
-        "kernel": {
-          "edges": 3,
-          "faces": 3,
-          "shells": 1,
-          "vertices": 2
-        },
-        "mass_g": 1.130973355292323,
-        "material": "NdFeB",
-        "measured_by": "smlib",
-        "name": "Disc 17",
-        "notes": [],
-        "vertices": 2,
-        "volume_mm3": 150.7964473723097
-      },
-      {
-        "area_mm2": 175.929188601028,
-        "bbox": {
-          "max": [
-            163.75,
-            54.00000000000001,
-            3.0
-          ],
-          "min": [
-            155.75,
-            46.00000000000001,
-            0.0
-          ]
-        },
-        "center_of_mass": [
-          159.75,
-          50.0,
+          -158.7,
           1.5000000000000002
         ],
         "closed": true,
@@ -1166,32 +725,73 @@
           "shells": 1,
           "vertices": 2
         },
-        "mass_g": 1.1309733552923225,
+        "mass_g": 2.544690049407736,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Disc 18",
+        "name": "Disc 5",
         "notes": [],
         "vertices": 2,
-        "volume_mm3": 150.79644737230964
+        "volume_mm3": 339.2920065876981
       },
       {
-        "area_mm2": 175.92918860102893,
+        "area_mm2": 339.2920065876979,
         "bbox": {
           "max": [
-            163.75000000000003,
-            -136.0,
+            36.0,
+            -152.69999999999996,
             3.0000000000000004
           ],
           "min": [
-            155.74999999999997,
-            -144.00000000000003,
+            23.999999999999996,
+            -164.70000000000002,
             0.0
           ]
         },
         "center_of_mass": [
-          159.75,
+          30.0,
+          -158.7,
+          1.5000000000000002
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 2.5446900494077354,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 6",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 339.29200658769804
+      },
+      {
+        "area_mm2": 339.2920065876979,
+        "bbox": {
+          "max": [
+            -134.0,
+            -152.69999999999996,
+            3.0000000000000004
+          ],
+          "min": [
+            -146.00000000000003,
+            -164.70000000000002,
+            0.0
+          ]
+        },
+        "center_of_mass": [
           -140.0,
-          1.5
+          -158.7,
+          1.5000000000000002
         ],
         "closed": true,
         "density_g_cm3": 7.5,
@@ -1207,31 +807,31 @@
           "shells": 1,
           "vertices": 2
         },
-        "mass_g": 1.1309733552923307,
+        "mass_g": 2.5446900494077327,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Disc 19",
+        "name": "Disc 7",
         "notes": [],
         "vertices": 2,
-        "volume_mm3": 150.79644737231078
+        "volume_mm3": 339.2920065876977
       },
       {
-        "area_mm2": 175.9291886010289,
+        "area_mm2": 339.29200658769787,
         "bbox": {
           "max": [
-            163.75,
-            144.00000000000003,
+            146.0,
+            -152.69999999999996,
             3.0000000000000004
           ],
           "min": [
-            155.74999999999997,
-            135.99999999999997,
+            134.0,
+            -164.70000000000002,
             0.0
           ]
         },
         "center_of_mass": [
-          159.75,
           140.0,
+          -158.7,
           1.5
         ],
         "closed": true,
@@ -1248,32 +848,852 @@
           "shells": 1,
           "vertices": 2
         },
-        "mass_g": 1.1309733552923313,
+        "mass_g": 2.5446900494077327,
         "material": "NdFeB",
         "measured_by": "smlib",
-        "name": "Disc 20",
+        "name": "Disc 8",
         "notes": [],
         "vertices": 2,
-        "volume_mm3": 150.79644737231084
+        "volume_mm3": 339.2920065876977
       },
       {
-        "area_mm2": 22929.600000000002,
+        "area_mm2": 339.2920065876979,
         "bbox": {
           "max": [
-            -84.0,
-            -101.5,
+            -151.69999999999996,
+            -44.00000000000001,
+            3.0000000000000004
+          ],
+          "min": [
+            -163.70000000000002,
+            -56.00000000000001,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -157.7,
+          -50.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 2.5446900494077327,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 9",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 339.2920065876977
+      },
+      {
+        "area_mm2": 339.292006587698,
+        "bbox": {
+          "max": [
+            -151.7,
+            56.0,
+            3.0000000000000004
+          ],
+          "min": [
+            -163.70000000000002,
+            43.99999999999999,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          -157.7,
+          50.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 2.5446900494077367,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 10",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 339.2920065876982
+      },
+      {
+        "area_mm2": 339.292006587698,
+        "bbox": {
+          "max": [
+            163.70000000000002,
+            -43.99999999999999,
+            3.0000000000000004
+          ],
+          "min": [
+            151.7,
+            -56.00000000000001,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          157.7,
+          -50.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 2.544690049407735,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 11",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 339.292006587698
+      },
+      {
+        "area_mm2": 339.2920065876979,
+        "bbox": {
+          "max": [
+            163.70000000000002,
+            56.00000000000001,
+            3.0000000000000004
+          ],
+          "min": [
+            151.69999999999996,
+            43.99999999999999,
+            0.0
+          ]
+        },
+        "center_of_mass": [
+          157.7,
+          50.0,
+          1.5
+        ],
+        "closed": true,
+        "density_g_cm3": 7.5,
+        "edges": 3,
+        "face_types": {
+          "cylinder": 1,
+          "plane": 2
+        },
+        "faces": 3,
+        "kernel": {
+          "edges": 3,
+          "faces": 3,
+          "shells": 1,
+          "vertices": 2
+        },
+        "mass_g": 2.5446900494077345,
+        "material": "NdFeB",
+        "measured_by": "smlib",
+        "name": "Disc 12",
+        "notes": [],
+        "vertices": 2,
+        "volume_mm3": 339.2920065876979
+      },
+      {
+        "area_mm2": 174.75109135593226,
+        "bbox": {
+          "max": [
+            12.750000000000002,
+            162.8,
+            11.75
+          ],
+          "min": [
+            7.25,
+            151.79999999999998,
+            6.249999999999999
+          ]
+        },
+        "center_of_mass": [
+          10.0,
+          155.73317972350233,
+          9.0
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.0034148760795376,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw top 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293474
+      },
+      {
+        "area_mm2": 114.60530000295572,
+        "bbox": {
+          "max": [
+            12.3,
+            163.2,
+            11.3
+          ],
+          "min": [
+            7.699999999999999,
+            159.19999999999996,
+            6.699999999999999
+          ]
+        },
+        "center_of_mass": [
+          10.0,
+          161.2,
+          9.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667504105,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert top 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765189
+      },
+      {
+        "area_mm2": 174.75109135593226,
+        "bbox": {
+          "max": [
+            12.75,
+            162.8,
+            27.750000000000004
+          ],
+          "min": [
+            7.25,
+            151.79999999999998,
+            22.25
+          ]
+        },
+        "center_of_mass": [
+          10.0,
+          155.7331797235023,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.0034148760795376,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw top 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293474
+      },
+      {
+        "area_mm2": 114.60530000295556,
+        "bbox": {
+          "max": [
+            12.300000000000002,
+            163.20000000000002,
+            27.299999999999997
+          ],
+          "min": [
+            7.699999999999998,
+            159.2,
+            22.699999999999996
+          ]
+        },
+        "center_of_mass": [
+          10.0,
+          161.2,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667504005,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert top 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765177
+      },
+      {
+        "area_mm2": 174.75109135593226,
+        "bbox": {
+          "max": [
+            -7.25,
+            -151.79999999999998,
+            11.75
+          ],
+          "min": [
+            -12.750000000000002,
+            -162.8,
+            6.249999999999999
+          ]
+        },
+        "center_of_mass": [
+          -10.0,
+          -155.73317972350233,
+          9.0
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.0034148760795376,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw bottom 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293474
+      },
+      {
+        "area_mm2": 114.60530000295572,
+        "bbox": {
+          "max": [
+            -7.699999999999999,
+            -159.19999999999996,
+            11.3
+          ],
+          "min": [
+            -12.3,
+            -163.2,
+            6.699999999999999
+          ]
+        },
+        "center_of_mass": [
+          -10.0,
+          -161.2,
+          9.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667504105,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert bottom 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765189
+      },
+      {
+        "area_mm2": 174.75109135593226,
+        "bbox": {
+          "max": [
+            -7.25,
+            -151.79999999999998,
+            27.750000000000004
+          ],
+          "min": [
+            -12.75,
+            -162.8,
+            22.25
+          ]
+        },
+        "center_of_mass": [
+          -10.0,
+          -155.7331797235023,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.0034148760795376,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw bottom 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293474
+      },
+      {
+        "area_mm2": 114.60530000295556,
+        "bbox": {
+          "max": [
+            -7.699999999999998,
+            -159.2,
+            27.299999999999997
+          ],
+          "min": [
+            -12.300000000000002,
+            -163.20000000000002,
+            22.699999999999996
+          ]
+        },
+        "center_of_mass": [
+          -10.0,
+          -161.2,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667504005,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert bottom 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765177
+      },
+      {
+        "area_mm2": 174.7510913559323,
+        "bbox": {
+          "max": [
+            -150.8,
+            -7.25,
+            11.75
+          ],
+          "min": [
+            -161.8,
+            -12.75,
+            6.249999999999999
+          ]
+        },
+        "center_of_mass": [
+          -154.7331797235023,
+          -10.0,
+          9.000000000000002
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.003414876079536,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw left 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293455
+      },
+      {
+        "area_mm2": 114.60530000295543,
+        "bbox": {
+          "max": [
+            -158.2,
+            -7.699999999999999,
+            11.3
+          ],
+          "min": [
+            -162.20000000000002,
+            -12.300000000000002,
+            6.7
+          ]
+        },
+        "center_of_mass": [
+          -160.2,
+          -9.999999999999991,
+          9.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667503877,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert left 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765162
+      },
+      {
+        "area_mm2": 174.7510913559323,
+        "bbox": {
+          "max": [
+            -150.79999999999998,
+            -7.249999999999999,
+            27.750000000000004
+          ],
+          "min": [
+            -161.8,
+            -12.750000000000002,
+            22.25
+          ]
+        },
+        "center_of_mass": [
+          -154.7331797235023,
+          -9.999999999999995,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.0034148760795363,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw left 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293457
+      },
+      {
+        "area_mm2": 114.6053000029553,
+        "bbox": {
+          "max": [
+            -158.19999999999996,
+            -7.7,
+            27.299999999999997
+          ],
+          "min": [
+            -162.20000000000002,
+            -12.300000000000002,
+            22.7
+          ]
+        },
+        "center_of_mass": [
+          -160.2,
+          -9.999999999999991,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667503827,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert left 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765156
+      },
+      {
+        "area_mm2": 174.7510913559323,
+        "bbox": {
+          "max": [
+            161.8,
+            -7.25,
+            11.75
+          ],
+          "min": [
+            150.79999999999998,
+            -12.750000000000002,
+            6.249999999999999
+          ]
+        },
+        "center_of_mass": [
+          154.7331797235023,
+          -10.0,
+          9.000000000000002
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.003414876079536,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw right 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293454
+      },
+      {
+        "area_mm2": 114.60530000295543,
+        "bbox": {
+          "max": [
+            162.20000000000002,
+            -7.699999999999998,
+            11.3
+          ],
+          "min": [
+            158.19999999999996,
+            -12.300000000000002,
+            6.699999999999999
+          ]
+        },
+        "center_of_mass": [
+          160.19999999999996,
+          -10.000000000000007,
+          9.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667503916,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert right 1",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765167
+      },
+      {
+        "area_mm2": 174.75109135593226,
+        "bbox": {
+          "max": [
+            161.8,
+            -7.25,
+            27.750000000000004
+          ],
+          "min": [
+            150.79999999999998,
+            -12.75,
+            22.25
+          ]
+        },
+        "center_of_mass": [
+          154.7331797235023,
+          -10.000000000000005,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 7.85,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 3
+        },
+        "faces": 5,
+        "kernel": {
+          "edges": 6,
+          "faces": 5,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 1.0034148760795358,
+        "material": "Screw steel",
+        "measured_by": "smlib",
+        "name": "Screw right 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 127.82355109293452
+      },
+      {
+        "area_mm2": 114.60530000295529,
+        "bbox": {
+          "max": [
+            162.20000000000002,
+            -7.699999999999998,
+            27.299999999999997
+          ],
+          "min": [
+            158.19999999999996,
+            -12.300000000000002,
+            22.699999999999996
+          ]
+        },
+        "center_of_mass": [
+          160.2,
+          -10.000000000000007,
+          25.0
+        ],
+        "closed": true,
+        "density_g_cm3": 8.5,
+        "edges": 6,
+        "face_types": {
+          "cylinder": 2,
+          "plane": 2
+        },
+        "faces": 4,
+        "kernel": {
+          "edges": 6,
+          "faces": 4,
+          "shells": 1,
+          "vertices": 4
+        },
+        "mass_g": 0.32471501667503794,
+        "material": "Insert brass",
+        "measured_by": "smlib",
+        "name": "Insert right 2",
+        "notes": [],
+        "vertices": 4,
+        "volume_mm3": 38.20176666765152
+      },
+      {
+        "area_mm2": 21777.600000000002,
+        "bbox": {
+          "max": [
+            -84.5,
+            -101.39999999999999,
             31.0
           ],
           "min": [
-            -153.0,
-            -151.5,
+            -149.0,
+            -151.4,
             1.0
           ]
         },
         "center_of_mass": [
-          -118.49999999999996,
-          -130.98929507904586,
-          16.000000000000004
+          -116.75,
+          -130.80693697439543,
+          15.999999999999993
         ],
         "closed": true,
         "density_g_cm3": 1.27,
@@ -1288,31 +1708,31 @@
           "shells": 1,
           "vertices": 16
         },
-        "mass_g": 23.94569759999999,
+        "mass_g": 22.72497359999999,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Basket L",
         "notes": [],
         "vertices": 16,
-        "volume_mm3": 18854.87999999999
+        "volume_mm3": 17893.679999999993
       },
       {
-        "area_mm2": 22929.6,
+        "area_mm2": 21777.6,
         "bbox": {
           "max": [
-            153.0,
-            -101.5,
+            149.0,
+            -101.39999999999999,
             31.0
           ],
           "min": [
-            84.0,
-            -151.5,
+            84.5,
+            -151.4,
             1.0
           ]
         },
         "center_of_mass": [
-          118.50000000000009,
-          -130.98929507904583,
+          116.75000000000007,
+          -130.80693697439543,
           15.999999999999996
         ],
         "closed": true,
@@ -1328,24 +1748,24 @@
           "shells": 1,
           "vertices": 16
         },
-        "mass_g": 23.945697600000013,
+        "mass_g": 22.72497360000002,
         "material": "PETG",
         "measured_by": "smlib",
         "name": "Basket R",
         "notes": [],
         "vertices": 16,
-        "volume_mm3": 18854.880000000012
+        "volume_mm3": 17893.680000000015
       }
     ],
-    "body_count": 29,
+    "body_count": 39,
     "total": {
-      "area_mm2": 801468.3347269236,
-      "edges": 866,
-      "faces": 392,
-      "mass_g": 1149.0508688342657,
+      "area_mm2": 821573.805683357,
+      "edges": 1142,
+      "faces": 542,
+      "mass_g": 1437.7456312331735,
       "open_bodies_skipped": 0,
-      "vertices": 560,
-      "volume_mm3": 1102455.2245574188
+      "vertices": 744,
+      "volume_mm3": 1317108.8209475065
     }
   },
   {
@@ -1363,35 +1783,79 @@
       {
         "bom_type": "purchased",
         "components": [
-          101,
-          104,
-          107,
-          110,
-          113,
-          116,
-          119,
-          122,
-          125,
-          128,
-          131,
-          134,
-          137,
-          140,
-          143,
-          146,
-          149,
-          152,
-          155,
-          158
+          187,
+          190,
+          193,
+          196,
+          199,
+          202,
+          205,
+          208,
+          211,
+          214,
+          217,
+          220
         ],
-        "count": 20,
-        "definition": "Disc 1 (8x3); Disc 2 (8x3); Disc 3 (8x3); Disc 4 (8x3); Disc 5 (8x3); Disc 6 (8x3); Disc 7 (8x3); Disc 8 (8x3); Disc 9 (8x3); Disc 10 (8x3); Disc 11 (8x3); Disc 12 (8x3); Disc 13 (8x3); Disc 14 (8x3); Disc 15 (8x3); Disc 16 (8x3); Disc 17 (8x3); Disc 18 (8x3); Disc 19 (8x3); Disc 20 (8x3)",
-        "description": "Disc magnet 8 mm dia x 3 mm, rated 1.25 kg pull; modelled from the listing",
+        "count": 12,
+        "definition": "Disc 1 (12x3); Disc 2 (12x3); Disc 3 (12x3); Disc 4 (12x3); Disc 5 (12x3); Disc 6 (12x3); Disc 7 (12x3); Disc 8 (12x3); Disc 9 (12x3); Disc 10 (12x3); Disc 11 (12x3); Disc 12 (12x3)",
+        "description": "Disc magnet 12 mm dia x 3 mm; modelled from its nominal size",
         "finish": "",
         "item": 1,
-        "mass_g": 1.1309733552923307,
+        "mass_g": 2.544690049407733,
         "material": "NdFeB",
-        "part_number": "8x3 disc",
+        "part_number": "12x3 disc",
+        "properties": {},
+        "revision": "",
+        "static": [
+          "material"
+        ]
+      },
+      {
+        "bom_type": "purchased",
+        "components": [
+          226,
+          232,
+          238,
+          244,
+          250,
+          256,
+          262,
+          268
+        ],
+        "count": 8,
+        "definition": "Insert top 1 (M3x4x5); Insert top 2 (M3x4x5); Insert bottom 1 (M3x4x5); Insert bottom 2 (M3x4x5); Insert left 1 (M3x4x5); Insert left 2 (M3x4x5); Insert right 1 (M3x4x5); Insert right 2 (M3x4x5)",
+        "description": "M3 heat-set insert, 4 mm long, 5 mm outside; modelled plain, at its hole's size",
+        "finish": "",
+        "item": 2,
+        "mass_g": 0.32471501667504105,
+        "material": "Insert brass",
+        "part_number": "M3x4x5 insert",
+        "properties": {},
+        "revision": "",
+        "static": [
+          "material"
+        ]
+      },
+      {
+        "bom_type": "purchased",
+        "components": [
+          223,
+          229,
+          235,
+          241,
+          247,
+          253,
+          259,
+          265
+        ],
+        "count": 8,
+        "definition": "Screw top 1 (M3x8); Screw top 2 (M3x8); Screw bottom 1 (M3x8); Screw bottom 2 (M3x8); Screw left 1 (M3x8); Screw left 2 (M3x8); Screw right 1 (M3x8); Screw right 2 (M3x8)",
+        "description": "M3 x 8 socket head cap screw; modelled from ISO 4762 nominal sizes",
+        "finish": "",
+        "item": 3,
+        "mass_g": 1.0034148760795376,
+        "material": "Screw steel",
+        "part_number": "M3x8 SHCS",
         "properties": {},
         "revision": "",
         "static": [
@@ -1401,14 +1865,14 @@
       {
         "bom_type": "normal",
         "components": [
-          167
+          277
         ],
         "count": 1,
         "definition": "Disc slide test bar",
         "description": "Holds 4 discs; hang a weight to measure the real grip",
         "finish": "",
-        "item": 2,
-        "mass_g": 14.203557903362212,
+        "item": 4,
+        "mass_g": 19.06518486074406,
         "material": "PETG",
         "part_number": "PCO-FC-BAR",
         "properties": {},
@@ -1420,14 +1884,14 @@
       {
         "bom_type": "normal",
         "components": [
-          92
+          178
         ],
         "count": 1,
         "definition": "Corner BL",
-        "description": "Frame corner, glued half laps",
+        "description": "Frame corner, keyed and screwed half laps",
         "finish": "",
-        "item": 3,
-        "mass_g": 175.7013559226757,
+        "item": 5,
+        "mass_g": 228.44252361773536,
         "material": "PETG",
         "part_number": "PCO-FC-BL",
         "properties": {},
@@ -1439,14 +1903,14 @@
       {
         "bom_type": "normal",
         "components": [
-          95
+          181
         ],
         "count": 1,
         "definition": "Corner BR",
-        "description": "Frame corner, glued half laps",
+        "description": "Frame corner, keyed and screwed half laps",
         "finish": "",
-        "item": 4,
-        "mass_g": 186.47705192267554,
+        "item": 6,
+        "mass_g": 243.64402153346524,
         "material": "PETG",
         "part_number": "PCO-FC-BR",
         "properties": {},
@@ -1458,15 +1922,15 @@
       {
         "bom_type": "normal",
         "components": [
-          161,
-          164
+          271,
+          274
         ],
         "count": 2,
         "definition": "Desiccant basket L; Desiccant basket R",
         "description": "Desiccant basket, glued in after the window, same part both sides",
         "finish": "",
-        "item": 5,
-        "mass_g": 23.94569759999999,
+        "item": 7,
+        "mass_g": 22.72497359999999,
         "material": "PETG",
         "part_number": "PCO-FC-BSK",
         "properties": {},
@@ -1478,14 +1942,52 @@
       {
         "bom_type": "normal",
         "components": [
-          86
+          280
+        ],
+        "count": 1,
+        "definition": "Joint test tab",
+        "description": "Joint test, tab side: takes 2 inserts",
+        "finish": "",
+        "item": 8,
+        "mass_g": 13.181839142506947,
+        "material": "PETG",
+        "part_number": "PCO-FC-JTA",
+        "properties": {},
+        "revision": "",
+        "static": [
+          "material"
+        ]
+      },
+      {
+        "bom_type": "normal",
+        "components": [
+          283
+        ],
+        "count": 1,
+        "definition": "Joint test leg",
+        "description": "Joint test, screw side",
+        "finish": "",
+        "item": 9,
+        "mass_g": 12.813941226776855,
+        "material": "PETG",
+        "part_number": "PCO-FC-JTB",
+        "properties": {},
+        "revision": "",
+        "static": [
+          "material"
+        ]
+      },
+      {
+        "bom_type": "normal",
+        "components": [
+          172
         ],
         "count": 1,
         "definition": "Corner TL",
-        "description": "Frame corner, glued half laps, hand hold",
+        "description": "Frame corner, keyed and screwed half laps, hand hold",
         "finish": "",
-        "item": 6,
-        "mass_g": 195.73511673749033,
+        "item": 10,
+        "mass_g": 268.10358426401024,
         "material": "PETG",
         "part_number": "PCO-FC-TL",
         "properties": {},
@@ -1497,14 +1999,14 @@
       {
         "bom_type": "normal",
         "components": [
-          89
+          175
         ],
         "count": 1,
         "definition": "Corner TR",
-        "description": "Frame corner, glued half laps, hand hold",
+        "description": "Frame corner, keyed and screwed half laps, hand hold",
         "finish": "",
-        "item": 7,
-        "mass_g": 184.95942073749043,
+        "item": 11,
+        "mass_g": 252.90208634827982,
         "material": "PETG",
         "part_number": "PCO-FC-TR",
         "properties": {},
@@ -1516,14 +2018,14 @@
       {
         "bom_type": "purchased",
         "components": [
-          98
+          184
         ],
         "count": 1,
         "definition": "Window sheet",
-        "description": "3 mm clear cast acrylic, 303 x 297 mm, cut from A3",
+        "description": "3 mm clear cast acrylic, 295 x 297 mm, cut from A3",
         "finish": "",
-        "item": 8,
-        "mass_g": 321.26787,
+        "item": 12,
+        "mass_g": 312.78555,
         "material": "Cast acrylic (PMMA)",
         "part_number": "PCO-FC-WIN",
         "properties": {},
@@ -1535,7 +2037,7 @@
     ],
     "show_purchased_contents": false,
     "show_suppressed_parts": false,
-    "total_mass_g": 1148.8552355295406,
-    "total_occurrences": 28
+    "total_mass_g": 1437.5499979284482,
+    "total_occurrences": 38
   }
 ]

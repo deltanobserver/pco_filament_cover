@@ -18,7 +18,15 @@ BED = (P["bed_x"], P["bed_y"], P["bed_z"])
 OVERHANG_DEG = 45.0
 TOL = 0.003   # cos tolerance: exactly 45 deg facets pass despite float rounding (about 45.2 deg)
 # Down-facing areas that are allowed, with the reason (mm^2 per file). Anything else fails.
-ALLOWED = {}
+# The joints' round, horizontal holes have a small unsupported arc at the top, which bridges cleanly at this size.
+def arcs(*holes):
+    return math.pi / 4 * sum(d * h for d, h in holes) * len(P["joint_screw_z"]) * 1.1     # top quarter, 10 % for facets
+_leg = P["wall"] - P["lap_t"] - P["lap_gap"]
+SCREWED = arcs(P["cbore"], (P["screw_hole_d"], _leg - P["cbore"][1]))
+TAB = arcs(P["insert_mouth"], (P["insert_hole_d"], P["insert_hole_depth"] - P["insert_mouth"][1]))
+ALLOWED = {f"{n}.stl": (round(a, 1), "tops of the round screw and insert holes") for n, a in (
+    ("corner_TL", 2*TAB), ("corner_TR", TAB + SCREWED), ("corner_BR", TAB + SCREWED), ("corner_BL", 2*SCREWED),
+    ("joint_test_A", TAB), ("joint_test_B", SCREWED))}
 
 
 def read_stl(path):

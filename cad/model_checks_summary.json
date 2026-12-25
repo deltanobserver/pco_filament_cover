@@ -33,30 +33,42 @@
   {
    "check": "four corners match the hand-calculated volume (0.1 %)",
    "ok": true,
-   "value": "584939 vs 584939"
+   "value": "781962 vs 781962"
   },
   {
-   "check": "20 discs, 8 x 3 mm",
+   "check": "8 screws, M3x8, and 8 inserts",
    "ok": true,
-   "value": 20
+   "value": "8 + 8"
+  },
+  {
+   "check": "joint test pair is the same joint, by volume",
+   "ok": true,
+   "value": "20469 vs 20469"
+  },
+  {
+   "check": "12 discs, 12 x 3 mm",
+   "ok": true,
+   "value": 12
   },
   {
    "check": "baskets match the hand-calculated volume",
    "ok": true,
-   "value": 18855
+   "value": 17894
   }
  ],
  "petg_g": {
-  "Corner TL": 196,
-  "Corner TR": 185,
-  "Corner BL": 176,
-  "Corner BR": 186,
-  "Basket L": 24,
-  "Basket R": 24,
-  "Disc test bar": 14
+  "Corner TL": 268,
+  "Corner TR": 253,
+  "Corner BL": 228,
+  "Corner BR": 244,
+  "Basket L": 23,
+  "Basket R": 23,
+  "Disc test bar": 19,
+  "Joint test A": 13,
+  "Joint test B": 13
  },
- "petg_total_g": 805,
- "window_g": 321,
- "cover_mass_g": 1112,
- "basket_capacity_cm3": 169
+ "petg_total_g": 1084,
+ "window_g": 313,
+ "cover_mass_g": 1392,
+ "basket_capacity_cm3": 158
 }
